@@ -16,8 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(os.path.dirname(HERE), "aaronstools-dev")
 CHECKOUT_A = "https://buy.polar.sh/polar_cl_3QCJ0bcfAxyvWofvG1XuPGyaEI0o0SRxFnaBB1ROa24"
 CHECKOUT_B = "https://buy.polar.sh/polar_cl_pYZRFrND7sh9ihQdL5jMnImenIJ2M4Eci3k9K24hnaM"
-LOGO = ('<a class="brand logo" href="/"><picture><source srcset="img/logo-light.png" media="(prefers-color-scheme: dark)">'
-        '<img src="img/logo-dark.png" width="84" height="32" alt="Sigma Labs"></picture></a>')
+LOGO = '<a class="brand logo" href="/"><img src="img/logo-light.png" width="84" height="32" alt="Sigma Labs"></a>'  # the page is dark
 ICONS = '<link rel="icon" href="/img/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">'
 OWN = {"favicon.png", "apple-touch-icon.png", "logo-dark.png", "logo-light.png", "og-tools.png"}  # variant B's own images
 
@@ -29,7 +28,7 @@ PAGE = [  # (old, new, how many times it must appear in variant A)
     ('<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">', ICONS, 1),
     ('<a class="brand" href="https://aaronfrost.net">Aaron Frost</a>', LOGO, 1),
     ("&copy; 2026 Aaron Frost &middot;", "&copy; 2026 Sigma Labs &middot;", 1),
-    (CHECKOUT_A, CHECKOUT_B, 2),
+    (CHECKOUT_A, CHECKOUT_B, 3),
 ]
 NOT_FOUND = [
     ("<title>Not found | Aaron Frost</title>", "<title>Not found | Sigma Labs</title>", 1),
