@@ -145,13 +145,6 @@
   function draw() {
     ctx.clearRect(0, 0, W, H);
     var hot = hotAt(px), p = power, fy = frac();
-    if (p > 0.01) {  // an ember under the magnet, hotter and redder toward today
-      var g = ctx.createRadialGradient(px, py, 0, px, py, REACH * (1.2 + hot * 0.5));
-      g.addColorStop(0, "rgba(255, " + (120 - hot * 70 | 0) + ", 40, " + ((0.05 + hot * 0.15) * p).toFixed(3) + ")");
-      g.addColorStop(1, "rgba(255, 60, 40, 0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-    }
     var hr = 255, hg = 176 - hot * 117, hb = 32 + hot * 15;  // the hot colour: amber in the past, alarm red today
     var litA = 0.72 + p * 0.2;                                // the number's dots: red, brighter while you're here
     for (var r = 0; r < nrows; r++) {
@@ -165,7 +158,7 @@
         }
         var heat = Math.max(moved, near * 0.9);
         var R = 150 + heat * (hr - 150), G = 150 + heat * (hg - 150), B = 160 + heat * (hb - 160);
-        var a = 0.1 + heat * (0.4 + hot * 0.25), s = 1.0 + heat * (0.9 + hot * 0.5);
+        var a = 0.06 + heat * (0.16 + hot * 0.12), s = 1.0 + heat * (0.4 + hot * 0.25);  // kept quiet: a background
         if (d.glow > 0.01) {  // part of the number: alarm red
           var k = d.glow;
           R += (255 - R) * k; G += (59 + d.pop * 90 - G) * k; B += (47 + d.pop * 40 - B) * k;
@@ -200,7 +193,7 @@
           if (dist < REACH) {
             var f = 1 - dist / REACH;
             f = f * f * (3 - 2 * f);
-            var pull = Math.min(dist * 0.45, 20 + hot * 14) * f * power;
+            var pull = Math.min(dist * 0.25, 7 + hot * 4) * f * power;
             gx = mx / dist * pull; gy = my / dist * pull;
           }
         }

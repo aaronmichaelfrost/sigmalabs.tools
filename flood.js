@@ -1,7 +1,6 @@
 // The hero chart: new games on Steam each month (SteamDB), full width under the headline, labelled on the curve,
-// with a crosshair that follows the mouse. After the latest month a dotted line carries on at the last year's pace
-// (Nov 2025 2,150 -> Nov 2026 5,584 = 2.6x a year = +8.3% a month) and runs off the top of the chart: the chart is scaled to
-// the real months, so the latest one stands tall, and the label says where the line is headed (Dec 2027).
+// with a crosshair that follows the mouse. A few empty months follow the latest one, with the family's launches in them
+// (dashed lines), and the chart is scaled so the latest month stands tall.
 (function () {
   var D = [["2024-01",1236],["2024-02",1465],["2024-03",1416],["2024-04",1377],["2024-05",1577],["2024-06",1441],
     ["2024-07",1570],["2024-08",1677],["2024-09",1442],["2024-10",1798],["2024-11",1792],["2024-12",1615],
@@ -9,15 +8,14 @@
     ["2025-07",1856],["2025-08",1784],["2025-09",1626],["2025-10",2032],["2025-11",2150],["2025-12",1772],
     ["2026-01",1608],["2026-02",1750],["2026-03",2409],["2026-04",2219],["2026-05",1914],["2026-06",2094],
     ["2026-07",2616],["2026-08",2788],["2026-09",2917],["2026-10",3867],["2026-11",5584]];
-  var G = Math.pow(5584 / 2150, 1 / 12), PROJ = 7;   // projected months drawn: Dec 2026 .. Jun 2027 (it leaves the top on the way)
+  var G = 1, PROJ = 6;                              // the empty months after the latest: Dec 2026 .. May 2027
   var MARKS = [[3, "uncle"], [6, "cousin"]];         // the family's launches: Feb and May 2027, months after the latest
   var P = [], lastV = D[D.length - 1][1];
   for (var k = 1; k <= PROJ; k++) {
     var mm = 10 + k;  // Nov 2026 is month 10 of 2026, counting from 0
     P.push([(2026 + Math.floor(mm / 12)) + "-" + ("0" + (mm % 12 + 1)).slice(-2), Math.round(lastV * Math.pow(G, k))]);
   }
-  var ALL = D.concat(P), YMAX = Math.round(lastV * 1.35);           // the latest month at three quarters of the height
-  var DEC27 = Math.round(lastV * Math.pow(G, 13));                      // where the line is headed: Dec 2027
+  var ALL = D.concat(P), YMAX = Math.round(lastV * 1.1);            // the latest month nearly at the top
   var NS = "http://www.w3.org/2000/svg";
   var fig = document.getElementById("flood");
   if (!fig) return;
@@ -104,7 +102,7 @@
     el("feMergeNode", { in: "SourceGraphic" }, mg);
 
     // the area runs to both edges of the screen, so the rise reads as a tide coming in
-    var curve = smooth(pts.slice(0, last + 1)), ahead = smooth(pts.slice(last));
+    var curve = smooth(pts.slice(0, last + 1));
     // the calm water comes in from the left edge (fading in), the area stops under the latest month
     // the fill fades in from the screen's edge and heats up toward the latest month: calm on the left, burning on the right
     var fade = el("linearGradient", { id: "fl-fade", x1: "0", y1: "0", x2: String(W), y2: "0", gradientUnits: "userSpaceOnUse" }, defs);
@@ -118,26 +116,14 @@
     var areaEl = el("path", { d: area, fill: "url(#fl-area)", mask: "url(#fl-mask)" });
     el("line", { x1: 0, x2: pts[0][0], y1: pts[0][1], y2: pts[0][1], class: "fl-calm", mask: "url(#fl-mask)" });
     var line = el("path", { d: curve, fill: "none", stroke: "url(#fl-line)", "stroke-width": "3", "stroke-linecap": "round", filter: "url(#fl-glow)" });
-    // the projection: a fainter flood under a dotted line, carrying on from the latest month
+    // the months ahead: no line, only the family's launches, dashed
     var later = el("g", { class: "fl-ahead" });
-    el("path", { d: "M" + pts[last][0] + "," + base + " L" + ahead.slice(1) + " L" + pts[end][0] + "," + base + " Z", class: "fl-ahead-area", fill: "url(#fl-area)" }, later);
-    el("path", { d: ahead, class: "fl-ahead-line" }, later);
-    // the family's launches, dashed, in the months ahead
-    MARKS.forEach(function (m, k) {
+    MARKS.forEach(function (m) {
       var mx = x(last + m[0]);
-      el("line", { x1: mx, x2: mx, y1: Math.max(14, pts[last + m[0]][1] + 8), y2: base, class: "fl-mark" }, later);
+      el("line", { x1: mx, x2: mx, y1: top - 20, y2: base, class: "fl-mark" }, later);
       // its label stands along the line, reading upward from the bottom
       if (!narrow) text({ x: mx - 7, y: base - 6, class: "fl-mark-label", transform: "rotate(-90 " + (mx - 7) + " " + (base - 6) + ")" }, T[m[1]], later);
     });
-    // an arrow where it leaves the chart (or at its end), and where it is headed, beside it
-    var ex2 = last + 1;
-    while (ex2 < end && pts[ex2][1] > 16) ex2++;
-    var e0 = pts[ex2 - 1], e1 = pts[ex2], ang = Math.atan2(e1[1] - e0[1], e1[0] - e0[0]);
-    var ah = function (da) { return (e1[0] - 11 * Math.cos(ang + da)).toFixed(1) + "," + (e1[1] - 11 * Math.sin(ang + da)).toFixed(1); };
-    el("path", { d: "M" + ah(-0.5) + " L" + e1[0].toFixed(1) + "," + e1[1].toFixed(1) + " L" + ah(0.5), class: "fl-ahead-arrow" }, later);
-    var px2 = e1[0] - 16;
-    text({ x: px2, y: e1[1] + 14, class: "fl-num ahead", "text-anchor": "end" }, "~" + num(DEC27), later);
-    text({ x: px2, y: e1[1] + 34, class: "fl-cap", "text-anchor": "end" }, T.projected + ", " + fmtMonth.format(date("2027-12")), later);
 
     // years under the curve, instead of an axis
     ALL.forEach(function (d, i) {
@@ -150,8 +136,8 @@
     // the curve, labelled where it starts and where it ends
     // the numbers alone: the caption says what they count, the years say when; the tooltip has the rest
     text({ x: pts[0][0], y: pts[0][1] - 16, class: "fl-num-s" }, num(D[0][1]));
-    var ex = pts[last][0] + 22;  // right of the spike, under the projection's dotted line (the count's dots sit to its left)
-    text({ x: ex, y: pts[last][1] + 40, class: "fl-num" }, num(D[last][1]));
+    var ex = pts[last][0] - 22;  // left of the spike (the months ahead hold the family's launches)
+    text({ x: ex, y: pts[last][1] + 10, class: "fl-num", "text-anchor": "end" }, num(D[last][1]));
 
 
     el("circle", { cx: pts[last][0], cy: pts[last][1], r: 12, class: "fl-pulse" });
@@ -203,7 +189,7 @@
     var px = (e.clientX - r.left) * W / r.width;
     if (px < x0 - 20 || px > x1 + 20) { blur(); return; }
     var i = Math.round((px - x0) / ((x1 - x0) / end));
-    focus(Math.max(0, Math.min(end, i)));
+    focus(Math.max(0, Math.min(last, i)));  // the months ahead have no number
     fig.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
   });
   fig.addEventListener("pointerleave", blur);

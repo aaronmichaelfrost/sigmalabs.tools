@@ -473,7 +473,7 @@ h1, h2, .hero-sub, .hero-line, .product-line { text-wrap: balance; }
 
 /* the stat cards' moving pictures: the figure in a small line under each */
 .viz-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
-.viz-card .viz { width: 100%; max-width: 260px; height: auto; display: block; margin: 4px auto 6px; overflow: visible; }
+.viz-card .viz { width: auto; max-width: 100%; height: 118px; display: block; margin: 2px auto 4px; overflow: visible; }
 .viz-card span { font-size: 15px !important; color: var(--muted); }
 .viz-card b { font-size: 1.4rem !important; }
 .orb { animation: orb-bob 5.2s ease-in-out infinite; transform-box: fill-box; }
@@ -509,6 +509,13 @@ h1, h2, .hero-sub, .hero-line, .product-line { text-wrap: balance; }
 .steps .sn { background: none; width: auto; height: auto; border-radius: 0; font-size: 1.7rem; line-height: 1; }
 .rv-top .up { background: none; width: auto; height: auto; border-radius: 0; }
 .rv-top .up .ic { width: 19px; height: 19px; }
+
+/* carousel cards: one size and one layout everywhere, the content centred in the card */
+[data-car].car-on > .ci { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; }
+[data-car].car-on > .ci > * { margin-top: 0; margin-bottom: 0; }
+.review.ci .rv-top { align-self: stretch; }
+.quote.ci blockquote { flex: none; }
+.notfor.car-on > li, .reasons.car-on > li { gap: 12px; }
 
 
 .brand.logo { display: inline-flex; align-items: center; }
