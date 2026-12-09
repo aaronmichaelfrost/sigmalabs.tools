@@ -139,7 +139,39 @@ h1 {
 .flood-label .ic { width: 17px; height: 17px; color: var(--text); }
 .flood-label a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); text-decoration: none; }
 .flood-label a:hover { color: var(--text); }
-.flood-label .sep { width: 1px; height: 14px; background: var(--line); margin: 0 4px; }
+.flood-label .sep, .led-cap .sep { width: 1px; height: 14px; background: var(--line); margin: 0 4px; }
+/* wide screens: the chart's caption sits under the background's number instead (field.js); back above the chart without it */
+@media (min-width: 1000px) { .flood-label { display: none; } .led-off .flood-label { display: flex; } }
+.led-cap { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.led-cap[hidden] { display: none; }
+.led-cap a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); text-decoration: none; }
+.led-cap a:hover { color: var(--text); }
+.led-cap .ic { width: 16px; height: 16px; color: var(--text); }
+.led-cap .vs { color: #ff5a4a; font-weight: 650; }
+
+/* carousels (the script turns a [data-car] set of cards into one): the card in focus in the middle, its neighbours faded */
+[data-car].car-on { display: block; position: relative; overflow-x: clip; overflow-y: visible; margin-left: 0; margin-right: 0;
+                    background: none; border: 0; border-radius: 0;
+                    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+                    mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
+[data-car].car-on > .ci { position: absolute; left: 50%; top: 18px; width: min(var(--car-w, 520px), 84%); margin: 0; box-sizing: border-box;
+                          transform: translateX(calc(-50% + var(--d, 0) * 58%)) scale(var(--s, 1)); filter: blur(var(--b, 0px));
+                          opacity: var(--o, 1); cursor: pointer;
+                          transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .8s ease, opacity .8s ease; }
+[data-car].car-on > .ci[aria-hidden="false"] { cursor: auto; }
+[data-car].car-on > .ci.jump { transition: none; }
+.car-dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+.car-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 4px; background: var(--line); cursor: pointer;
+                   transition: width .3s ease, background-color .3s ease; }
+.car-dots button.on { width: 22px; background: var(--good); }
+.stats.car-on > .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 30px 28px; text-align: center; }
+.stats.car-on .stat b { font-size: clamp(2.2rem, 5vw, 3.1rem); }
+.stats.car-on .stat span { font-size: 15px; }
+.notfor.car-on > li { padding: 24px 26px; font-size: 1.15rem; }
+.steps.car-on > li { text-align: center; padding: 28px 26px; }
+.steps.car-on .sn { margin: 0 auto; }
+.reasons.car-on > li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px;
+                       font-size: 1.15rem; justify-content: center; text-align: left; }
 /* the LIVE mark at the top corner of the background's number (field.js places it, in page pixels) */
 .live-tag { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; pointer-events: none;
             font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #ff5a4a; }
@@ -163,7 +195,9 @@ h1 {
 .fl-end { fill: #ff3b2f; }
 .fl-ahead-line { fill: none; stroke: #ff3b2f; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 8; opacity: 0.85; }
 .fl-ahead-area { opacity: 0.38; }
-.fl-ahead-end { fill: none; stroke: #ff3b2f; stroke-width: 2; }
+.fl-mark { stroke: rgba(255, 90, 74, 0.55); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.fl-mark-label { fill: #ff8a7a; font-size: 12.5px; font-weight: 600; font-family: inherit; }
+.fl-ahead-arrow { fill: none; stroke: #ff3b2f; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .fl-num.ahead { fill: #ff8a7a; }
 .flood-tip.ahead b { color: #ff8a7a; }
 .flood-tip.ahead em { color: #ff8a7a; }

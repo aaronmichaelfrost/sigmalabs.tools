@@ -1,7 +1,7 @@
 // The hero chart: new games on Steam each month (SteamDB), full width under the headline, labelled on the curve,
-// with a crosshair that follows the mouse. After the latest month a dotted line carries on to Dec 2027 at the last year's
-// pace (Nov 2025 2,150 -> Nov 2026 5,584 = 2.6x a year = +8.3% a month), starting from the latest month. field.js counts on
-// the same projection, so keep G and the latest month in step with it.
+// with a crosshair that follows the mouse. After the latest month a dotted line carries on at the last year's pace
+// (Nov 2025 2,150 -> Nov 2026 5,584 = 2.6x a year = +8.3% a month) and runs off the top of the chart: the chart is scaled to
+// the real months, so the latest one stands tall, and the label says where the line is headed (Dec 2027).
 (function () {
   var D = [["2024-01",1236],["2024-02",1465],["2024-03",1416],["2024-04",1377],["2024-05",1577],["2024-06",1441],
     ["2024-07",1570],["2024-08",1677],["2024-09",1442],["2024-10",1798],["2024-11",1792],["2024-12",1615],
@@ -9,13 +9,15 @@
     ["2025-07",1856],["2025-08",1784],["2025-09",1626],["2025-10",2032],["2025-11",2150],["2025-12",1772],
     ["2026-01",1608],["2026-02",1750],["2026-03",2409],["2026-04",2219],["2026-05",1914],["2026-06",2094],
     ["2026-07",2616],["2026-08",2788],["2026-09",2917],["2026-10",3867],["2026-11",5584]];
-  var G = Math.pow(5584 / 2150, 1 / 12), PROJ = 13;  // projected months: Dec 2026 .. Dec 2027
+  var G = Math.pow(5584 / 2150, 1 / 12), PROJ = 7;   // projected months drawn: Dec 2026 .. Jun 2027 (it leaves the top on the way)
+  var MARKS = [[3, "uncle"], [6, "cousin"]];         // the family's launches: Feb and May 2027, months after the latest
   var P = [], lastV = D[D.length - 1][1];
   for (var k = 1; k <= PROJ; k++) {
     var mm = 10 + k;  // Nov 2026 is month 10 of 2026, counting from 0
     P.push([(2026 + Math.floor(mm / 12)) + "-" + ("0" + (mm % 12 + 1)).slice(-2), Math.round(lastV * Math.pow(G, k))]);
   }
-  var ALL = D.concat(P), YMAX = P[P.length - 1][1];
+  var ALL = D.concat(P), YMAX = Math.round(lastV * 1.35);           // the latest month at three quarters of the height
+  var DEC27 = Math.round(lastV * Math.pow(G, 13));                      // where the line is headed: Dec 2027
   var NS = "http://www.w3.org/2000/svg";
   var fig = document.getElementById("flood");
   if (!fig) return;
@@ -23,7 +25,9 @@
   var T = {
     perMonth: fig.getAttribute("data-per-month") || "new games a month",
     released: fig.getAttribute("data-released") || "new games",
-    projected: fig.getAttribute("data-projected") || "projected"
+    projected: fig.getAttribute("data-projected") || "projected",
+    uncle: fig.getAttribute("data-uncle") || "Your uncle's launch",
+    cousin: fig.getAttribute("data-cousin") || "Your 2nd cousin's launch"
   };
   var svg = fig.querySelector("svg.chart"), tip = fig.querySelector(".flood-tip");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -118,11 +122,22 @@
     var later = el("g", { class: "fl-ahead" });
     el("path", { d: "M" + pts[last][0] + "," + base + " L" + ahead.slice(1) + " L" + pts[end][0] + "," + base + " Z", class: "fl-ahead-area", fill: "url(#fl-area)" }, later);
     el("path", { d: ahead, class: "fl-ahead-line" }, later);
-    el("circle", { cx: pts[end][0], cy: pts[end][1], r: 5, class: "fl-ahead-end" }, later);
-    // its end, labelled above the end point (the dotted line comes up from the lower left)
-    var px2 = pts[end][0] + 6;
-    text({ x: px2, y: pts[end][1] - 34, class: "fl-num ahead", "text-anchor": "end" }, "~" + num(YMAX), later);
-    text({ x: px2, y: pts[end][1] - 14, class: "fl-cap", "text-anchor": "end" }, T.projected, later);
+    // the family's launches, dashed, in the months ahead
+    MARKS.forEach(function (m, k) {
+      var mx = x(last + m[0]);
+      el("line", { x1: mx, x2: mx, y1: Math.max(14, pts[last + m[0]][1] + 8), y2: base, class: "fl-mark" }, later);
+      // its label stands along the line, reading upward from the bottom
+      if (!narrow) text({ x: mx - 7, y: base - 6, class: "fl-mark-label", transform: "rotate(-90 " + (mx - 7) + " " + (base - 6) + ")" }, T[m[1]], later);
+    });
+    // an arrow where it leaves the chart (or at its end), and where it is headed, beside it
+    var ex2 = last + 1;
+    while (ex2 < end && pts[ex2][1] > 16) ex2++;
+    var e0 = pts[ex2 - 1], e1 = pts[ex2], ang = Math.atan2(e1[1] - e0[1], e1[0] - e0[0]);
+    var ah = function (da) { return (e1[0] - 11 * Math.cos(ang + da)).toFixed(1) + "," + (e1[1] - 11 * Math.sin(ang + da)).toFixed(1); };
+    el("path", { d: "M" + ah(-0.5) + " L" + e1[0].toFixed(1) + "," + e1[1].toFixed(1) + " L" + ah(0.5), class: "fl-ahead-arrow" }, later);
+    var px2 = e1[0] - 16;
+    text({ x: px2, y: e1[1] + 14, class: "fl-num ahead", "text-anchor": "end" }, "~" + num(DEC27), later);
+    text({ x: px2, y: e1[1] + 34, class: "fl-cap", "text-anchor": "end" }, T.projected + ", " + fmtMonth.format(date("2027-12")), later);
 
     // years under the curve, instead of an axis
     ALL.forEach(function (d, i) {

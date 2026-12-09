@@ -20,6 +20,7 @@
   catch (e) { nf = new Intl.NumberFormat("en"); nf1 = new Intl.NumberFormat("en", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
   var fig = document.getElementById("flood");
   var tag = document.querySelector(".live-tag");  // LIVE, at the number's top corner
+  var cap = document.querySelector(".led-cap"), vsEl = cap && cap.querySelector(".vs");  // under it: what it is, and vs Jan 2025
   var VS = (fig && fig.getAttribute("data-vs")) || "{x}× Jan 2025";
   var W = 0, H = 0, dpr = 1, ox = 0, cols = 0, nrows = 0;
   var rows = [];      // rows of dots covering the window plus two; rows[r] sits on page row top + r
@@ -74,6 +75,18 @@
     if (tag) {
       tag.hidden = !led;
       if (led) { tag.style.left = (led.right + 2) + "px"; tag.style.top = (led.top - 20) + "px"; }
+    }
+    if (cap) {
+      cap.hidden = !led;
+      if (led) {
+        cap.style.left = (led.x + 3) + "px"; cap.style.top = (led.top + 7 * GAP - 2) + "px";
+        vsEl.textContent = VS.replace("{x}", nf1.format((parseFloat(said.replace(/[^0-9]/g, "")) || to) / JAN25));
+      }
+      var off = !led, was = document.documentElement.classList.contains("led-off");
+      if (off !== was) {  // the chart's own caption comes back (or goes), which moves the chart: place the number again
+        document.documentElement.classList.toggle("led-off", off);
+        requestAnimationFrame(function () { spell(said); settle(); wake(); });
+      }
     }
     for (var r = 0; r < nrows; r++) for (var i = 0; i < cols; i++) {  // a digit that just changed flares
       var key = (top + r) * 4096 + i;
@@ -163,16 +176,6 @@
         ctx.beginPath();
         ctx.arc(hx + d.x, hy + d.y, s, 0, 6.2832);
         ctx.fill();
-      }
-    }
-    if (led) {  // beside the number: how many of January 2025's weeks it is
-      var y0 = scrollY(), shown = parseFloat(said.replace(/[^0-9]/g, "")) || to;
-      var vs = VS.replace("{x}", nf1.format(shown / JAN25));
-      ctx.font = "650 22px Geist, system-ui, sans-serif";
-      if (led.right + 18 + ctx.measureText(vs).width < led.room) {
-        ctx.fillStyle = "rgba(255, 90, 74, " + (0.85 + p * 0.15).toFixed(2) + ")";
-        ctx.textBaseline = "middle";
-        ctx.fillText(vs, led.right + 18, led.mid - y0);
       }
     }
   }
