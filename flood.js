@@ -74,6 +74,10 @@
     var y = function (v) { return top + (1 - v / YMAX) * (base - top); };
     pts = ALL.map(function (d, i) { return [x(i), y(d[1])]; });
     window.__flood = { W: W, x0: x0, xNow: x(last), x1: x1 };  // field.js reads where the chart's timeline runs
+    // the big faint Steam mark behind the chart's left third
+    var span = x1 - x0, mark = Math.max(190, Math.min(460, span * 0.4));
+    fig.style.setProperty("--mark", mark + "px");
+    fig.style.setProperty("--mark-x", Math.max(x0 + span / 6, mark / 2 - 10) + "px");
 
     var defs = el("defs", {});
     var lg = el("linearGradient", { id: "fl-line", x1: "0", y1: "0", x2: "1", y2: "0" }, defs);

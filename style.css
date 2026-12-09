@@ -1111,6 +1111,11 @@ main > section.fold + section.fold::before { display: none; }
 @media (max-width: 900px) { .sh-pic.snd .demo-fixed { margin: 9px 9px 6px; } }
 .sh-pic.snd .demo-fixed { order: -1; }
 
+/* ---------- the hero chart's backdrop: a big faint Steam mark behind its left third, fading in from the bottom up ---------- */
+.flood-steam { position: absolute; z-index: 0; left: var(--mark-x, 18%); top: 50%; width: var(--mark, 380px); height: var(--mark, 380px);
+               transform: translate(-50%, -50%); opacity: 0.085; pointer-events: none; }
+.flood svg.chart, .flood-label { position: relative; z-index: 1; }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
