@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Line icons: Lucide (ISC license, lucide.dev). Brand marks: Simple Icons (CC0, simpleicons.org); each mark belongs to its owner. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas de desarrollo de juegos | Sigma Labs</title>
+<meta name="description" content="¡Tu tío y tu primo han entrado oficialmente en el mundo del desarrollo de juegos! El kit de desarrollo con IA detrás de nuestro lanzamiento de 184.000 $ en Steam. Adáptate o muere. 99 $ en un solo pago, actualizaciones de por vida.">
+<link rel="canonical" href="https://sigmalabs.tools/es/">
+<link rel="alternate" hreflang="en" href="https://sigmalabs.tools/">
+<link rel="alternate" hreflang="zh-Hans" href="https://sigmalabs.tools/zh/">
+<link rel="alternate" hreflang="ja" href="https://sigmalabs.tools/ja/">
+<link rel="alternate" hreflang="ko" href="https://sigmalabs.tools/ko/">
+<link rel="alternate" hreflang="es" href="https://sigmalabs.tools/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://sigmalabs.tools/pt-br/">
+<link rel="alternate" hreflang="de" href="https://sigmalabs.tools/de/">
+<link rel="alternate" hreflang="fr" href="https://sigmalabs.tools/fr/">
+<link rel="alternate" hreflang="ru" href="https://sigmalabs.tools/ru/">
+<link rel="alternate" hreflang="x-default" href="https://sigmalabs.tools/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sigmalabs.tools/es/">
+<meta property="og:title" content="¡Tu tío y tu primo han entrado oficialmente en el mundo del desarrollo de juegos! 🥳">
+<meta property="og:description" content="Exingeniero de herramientas de Blizzard. Hecho en solitario en Unity en 4 meses, y sigue vendiendo más de 100 copias al día.">
+<meta property="og:image" content="https://sigmalabs.tools/img/og-tools.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<script>
+// Language: a language picked from the menu sticks; a first visit to the main address follows the browser's language.
+(function () {
+  var here = "es", pages = {'en': '/', 'zh': '/zh/', 'ja': '/ja/', 'ko': '/ko/', 'es': '/es/', 'pt-br': '/pt-br/', 'de': '/de/', 'fr': '/fr/', 'ru': '/ru/'}, want = null;
+  try { want = localStorage.getItem("lang"); } catch (e) {}
+  if (!want && here === "en" && location.pathname === "/") {
+    var langs = navigator.languages || [navigator.language || ""];
+    for (var i = 0; i < langs.length && !want; i++) {
+      var l = (langs[i] || "").toLowerCase();
+      if (l.indexOf("en") === 0) break;
+      if (l.indexOf("pt") === 0) want = "pt-br";
+      else if (pages[l.split("-")[0]]) want = l.split("-")[0];
+    }
+  }
+  if (want && want !== here && pages[want]) { window.__gdtGo = true; location.replace(pages[want] + location.search + location.hash); }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css?v=7d4d86ec">
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand logo" href="/"><img src="/img/logo-light.png" width="84" height="32" alt="Sigma Labs"></a>
+    <nav>
+      <label class="lang"><span class="sr">Idioma</span><select aria-label="Idioma" onchange="try{localStorage.setItem('lang',this.value)}catch(e){};location.href={'en': '/', 'zh': '/zh/', 'ja': '/ja/', 'ko': '/ko/', 'es': '/es/', 'pt-br': '/pt-br/', 'de': '/de/', 'fr': '/fr/', 'ru': '/ru/'}[this.value]+location.search"><option value="en">English</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="es" selected>Español</option><option value="pt-br">Português (Brasil)</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ru">Русский</option></select></label>
+      <span class="li"><a href="https://www.linkedin.com/in/aaron-michael-frost/">LinkedIn</a><span class="li-card right" aria-hidden="true"><img class="li-banner" src="/img/li-banner.jpg?v=2" alt=""><img class="li-photo" src="/img/li-photo.jpg" alt=""><span class="li-body"><b>Aaron Frost</b><span>Software Engineer, Ex-Blizzard | Founder</span><span class="li-muted">Oregon State University &middot; 500+ connections</span><span class="li-foot">LinkedIn</span></span></span></span><a class="buy-btn small" href="https://buy.polar.sh/polar_cl_pYZRFrND7sh9ihQdL5jMnImenIJ2M4Eci3k9K24hnaM">Comprar 99 $</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="wrap center">
+    <h1>¡Tu tío y tu primo han entrado oficialmente en el mundo del desarrollo de juegos! 🥳</h1>
+  </div>
+  <figure class="flood" id="flood" data-lang="es" data-per-month="juegos nuevos al mes" data-released="juegos nuevos" data-launch="Sale nuestro primer juego" data-launch-short="Lanzamiento">
+    <figcaption class="flood-label"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg><span>Juegos nuevos en Steam cada mes</span><a href="https://steamdb.info/stats/releases/">SteamDB</a></figcaption>
+    <svg class="chart" role="img" aria-label="Juegos publicados en Steam por mes, de enero de 2024 a noviembre de 2026: entre 1.200 y 2.000 al mes hasta 2025, luego 2.917 en septiembre de 2026, 3.867 en octubre y 5.584 en noviembre"></svg>
+    <div class="flood-tip"></div>
+  </figure>
+  <div class="wrap center">
+    <p class="hero-line">El kit de desarrollo con IA detrás de nuestro lanzamiento de 184.000 $ en Steam. Adáptate o muere.</p>
+    <div class="cta center">
+      <a class="buy-btn" href="https://buy.polar.sh/polar_cl_pYZRFrND7sh9ihQdL5jMnImenIJ2M4Eci3k9K24hnaM">Comprar por 99 $</a>
+      <div class="cta-meta"><span class="terms">Pago único &middot; actualizaciones de por vida &middot; reembolso en 14 días</span><div class="pay inline" role="img" aria-label="Paga con Visa, Mastercard, American Express, Apple Pay, Google Pay o Link, a través de Stripe"><img class="wide" src="/img/pay/visa.svg" alt="" width="24" height="24"><img src="/img/pay/mastercard.svg" alt="" width="24" height="24"><img src="/img/pay/americanexpress.svg" alt="" width="24" height="24"><span class="apay"><img src="/img/pay/apple.svg" alt="" width="24" height="24">Pay</span><img class="wide" src="/img/pay/googlepay.svg" alt="" width="24" height="24"><span class="txt">Link</span><span class="txt stripe">stripe</span></div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="works"><span class="works-label">Funciona con</span><span class="bi claude"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude Code</span><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg>Google Antigravity</span><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>OpenAI</span><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg>Unity</span><span class="bi"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>Steam</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <figure class="shot" style="margin:0">
+      <div class="frame"><img src="/img/f4-fixed.webp" width="1273" height="458" alt="Dos incidencias enviadas desde dentro del juego, cada una con una captura con un círculo rojo sobre el problema y la nota del jugador, ambas marcadas como resueltas por un agente con lo que cambió"></div>
+      <figcaption>Pulsa F4 en tu juego, rodea lo que está mal y un agente lo arregla.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lo que logró con nuestro primer juego</h2>
+    <p class="sub">Creado por un <span class="li"><a href="https://www.linkedin.com/in/aaron-michael-frost/">exingeniero de herramientas de Blizzard</a><span class="li-card" aria-hidden="true"><img class="li-banner" src="/img/li-banner.jpg?v=2" alt=""><img class="li-photo" src="/img/li-photo.jpg" alt=""><span class="li-body"><b>Aaron Frost</b><span>Software Engineer, Ex-Blizzard | Founder</span><span class="li-muted">Oregon State University &middot; 500+ connections</span><span class="li-foot">LinkedIn</span></span></span></span>. Nuestro primer juego se hizo en solitario en Unity en 4 meses y sigue vendiendo más de 100 copias al día. Los dos siguientes ya están completos en más de un 70 % tras solo 1 mes.</p>
+    <div class="stats">
+      <div class="stat"><b>$184,455</b><span>brutos en Steam desde su lanzamiento el 1 de octubre</span></div>
+      <div class="stat"><b class="live">157 al día</b><span>copias que sigue vendiendo (últimos 30 días)</span></div>
+      <div class="stat"><b>112,841</b><span>listas de deseados</span></div>
+      <div class="stat"><b>Mayormente positivas</b><span>345 reseñas, las recientes muy positivas</span></div>
+    </div>
+    <p class="runs">Datos de Steamworks. <a href="https://store.steampowered.com/app/4917440/">Ver el juego en Steam</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Nuestra filosofía de herramientas</h2>
+    <div class="philo">
+      <ul class="rules">
+        <li>Que Claude lo haga todo.</li>
+        <li>Acabado pulido nivel AAA. Esto no es una fábrica de basura.</li>
+        <li>Nunca, jamás, toques tú el editor de Unity.</li>
+        <li>Todo siempre puede ir más rápido.</li>
+      </ul>
+      <div class="except">
+        <h3>Excepto</h3>
+        <ul>
+          <li>Decidir qué es divertido</li>
+          <li>Decidir qué se ve bien</li>
+          <li>Decidir qué vende</li>
+          <li>Tus prioridades</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Qué incluye</h2>
+    <p class="sub">Es nuestra configuración de agentes de Claude Code y las herramientas que construimos a su alrededor, para juegos en Unity. Un repositorio privado de GitHub, actualizado de por vida.</p>
+    <ul class="get">
+      <li><span class="gi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></svg></span><h3>Nuestra cadena de agentes de IA</h3><p>Los CLAUDE.md, AGENTS.md y hooks con los que trabajan cada día nuestros agentes de Claude Code, preparados para un proyecto de Unity. Ni siquiera tendrás que abrir el editor de Unity.</p></li>
+      <li><span class="gi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg></span><h3>10 herramientas de producción</h3><p>De vanguardia, con soporte de por vida. Las verás abajo.</p></li>
+      <li><span class="gi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></svg></span><h3>Nuestro flujo de UI con IA</h3><p>Cómo hicimos toda la interfaz de nuestro juego con un solo prompt.</p></li>
+      <li><span class="gi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z" /> <path d="m7 16.5-4.74-2.85" /> <path d="m7 16.5 5-3" /> <path d="M7 16.5v5.17" /> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" /> <path d="m17 16.5-5-3" /> <path d="m17 16.5 4.74-2.85" /> <path d="M17 16.5v5.17" /> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" /> <path d="M12 8 7.26 5.15" /> <path d="m12 8 4.74-2.85" /> <path d="M12 13.5V8" /></svg></span><h3>Nuestra lista de 353 assets de Unity</h3><p>Los paquetes que dan al instante a nuestros juegos un aspecto y una sensación AAA, con enlaces. Se incluye la lista; los assets se venden en la Asset Store.</p></li>
+      <li><span class="gi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></svg></span><h3>100 consejos secretos</h3><p>Lo que aprendimos publicando juegos.</p></li>
+      <li><span class="gi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /></svg></span><h3>Todo lo que construyamos después</h3><p>Cada herramienta nueva y cada mejora, como actualización.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="feature">
+      <div class="text">
+        <h3>Buscador de sonidos</h3>
+        <p>Dile lo que necesita tu juego. Busca en Freesound y Envato, Claude escucha y elige los tres mejores, y las tomas salen cortadas y niveladas, listas para el juego.</p>
+      </div>
+      <figure class="shot"><div class="frame"><img src="/img/sound-finder.webp" width="1316" height="904" loading="lazy" alt="El buscador de sonidos con el traqueteo de un coche: lo que necesita el juego, cuatro tomas cortadas y niveladas con sus formas de onda, y el top 3 de Claude en Freesound con uno elegido"></div></figure>
+    </div>
+
+    <h2 style="margin-top:120px">Las 10 herramientas</h2>
+    <div class="tools">
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 2 1.88 1.88" /> <path d="M14.12 3.88 16 2" /> <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" /> <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" /> <path d="M12 20v-9" /> <path d="M6.53 9C4.6 8.8 3 7.1 3 5" /> <path d="M6 13H2" /> <path d="M3 21c0-2.1 1.7-3.9 3.8-4" /> <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" /> <path d="M22 13h-4" /> <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" /></svg></span>Reportes del juego a Claude</h3><p>Pulsa F4 en tu juego, habla o rodea el problema, y un agente lo arregla.</p></div>
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2" /></svg></span>Buscador de sonidos</h3><p>Freesound y Envato, ordenados por IA, cortados y nivelados.</p></div>
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" /> <path d="m6.2 5.3 3.1 3.9" /> <path d="m12.4 3.4 3.1 4" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /></svg></span>Director de tráileres profesional</h3><p>Analiza tu canción como un editor de tráileres, planifica cada plano según sus golpes, graba las tomas en el motor y monta el corte.</p></div>
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></svg></span>Lista de tareas</h3><p>Todas las preguntas de tus agentes en una lista que respondes desde cualquier sitio.</p></div>
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /> <path d="M13 8H7" /> <path d="M17 12H7" /></svg></span>Páginas de revisión</h3><p>Los agentes te envían sus capturas; comentas, dibujas o pulsas «Me gusta», y les llega directamente.</p></div>
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></svg></span>Panel (alfa)</h3><p>Cada agente, incidencia y arreglo en una página, también en el móvil.</p></div>
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></svg></span>Kit de página de Steam</h3><p>El texto de tu página de tienda en 16 idiomas desde un solo archivo.</p></div>
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></svg></span>Cámara cinematográfica</h3><p>Planos para tráileres y la tienda, grabados en el motor.</p></div>
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" /> <path d="M18 14h-8" /> <path d="M15 18h-5" /> <path d="M10 6h8v4h-8V6Z" /></svg></span>Blog de progreso</h3><p>Publica lo que has terminado, con imágenes, en una línea.</p></div>
+      <div><h3><span class="ti"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></svg></span>Sincronización entre equipos</h3><p>Un proyecto al día en todos los equipos en los que trabajas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>Qué necesitas</h2>
+      <ul class="plain icons">
+        <li><span><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg></span>Un proyecto de Unity</li>
+        <li><span class="claude"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span>Claude Code (una suscripción a Claude)</li>
+        <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg></span>Windows, con Python 3 y Git</li>
+        <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2" /></svg></span>Para el buscador de sonidos: cuentas gratuitas de Freesound y Envato</li>
+        <li><span><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span>Para el flujo de UI: una clave de API de OpenAI</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Cómo lo recibes</h2>
+      <ol class="plain icons">
+        <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span>Compra abajo. Polar gestiona el pago.</li>
+        <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg></span>Recibes por correo una invitación al repositorio privado de GitHub y tu clave de licencia.</li>
+        <li><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v5" /> <circle cx="13" cy="12" r="2" /> <path d="M18 19c-2.8 0-5-2.2-5-5v8" /> <circle cx="20" cy="19" r="2" /></svg></span>Clónalo, activa tu clave y sigue la guía de instalación del repositorio.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="qa">
+      <h2>Por qué de verdad lo necesitas</h2>
+      <h3>¿No puedo hacerlo yo mismo con Claude?</h3>
+      <p>No. Esto es el resultado de meses de innovación, iteración y optimización de la interfaz, y ya está probado en producción.</p>
+      <ul class="why-list">
+        <li><span class="wc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span>La IA no puede oír.</li>
+        <li><span class="wc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span>Claude no es especialmente innovador usando Claude. Nosotros sí.</li>
+        <li><span class="wc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span>La IA no puede tomar por ti decisiones creativas y comerciales. Tú deberías seguir dirigiendo el producto, sin el trabajo pesado.</li>
+        <li><span class="wc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span>Las herramientas mejoran y tú no haces nada.</li>
+        <li><span class="wc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span>Seguiremos ajustándolas para que sean lo más punteras posible.</li>
+        <li><span class="wc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" /></svg></span>Puedes enviar tus propias mejoras y aprovechar las de la comunidad cuando quieras.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="offer">
+      <div class="price">$99<small>pago único</small></div>
+      <p>Acceso y actualizaciones de por vida. Reembolso completo en 14 días; tu clave y el acceso al repositorio terminan con él.</p>
+      <a class="buy-btn" href="https://buy.polar.sh/polar_cl_pYZRFrND7sh9ihQdL5jMnImenIJ2M4Eci3k9K24hnaM">Comprar por 99 $</a>
+      <div class="pay center" role="img" aria-label="Paga con Visa, Mastercard, American Express, Apple Pay, Google Pay o Link, a través de Stripe"><img class="wide" src="/img/pay/visa.svg" alt="" width="24" height="24"><img src="/img/pay/mastercard.svg" alt="" width="24" height="24"><img src="/img/pay/americanexpress.svg" alt="" width="24" height="24"><span class="apay"><img src="/img/pay/apple.svg" alt="" width="24" height="24">Pay</span><img class="wide" src="/img/pay/googlepay.svg" alt="" width="24" height="24"><span class="txt">Link</span><span class="txt stripe">stripe</span></div>
+      <div class="fine">Pago a través de Polar. Lo recibes como un repositorio privado de GitHub.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Sigma Labs &middot; Gráfico de <a href="https://steamdb.info/stats/releases/">SteamDB</a> &middot; Sin afiliación ni respaldo de Blizzard Entertainment</div>
+</footer>
+
+<script src="/flood.js?v=8ebf6b5b"></script>
+
+<script>
+(function () {
+  // Visit and Buy-click counts for the storefront A/B test (no cookies, no IPs): aaronfrost.net/_api
+  if (window.__gdtGo) return;  // leaving for the visitor's language: that page counts the visit
+  var API = "https://aaronfrost-signup.aaronmichaelfrost.workers.dev/hit", src = "direct", seen = null;
+  try { if (/[?&]via=split/.test(location.search)) src = "split"; else if (document.referrer) src = new URL(document.referrer).hostname; } catch (e) {}
+  function send(ev) { try { navigator.sendBeacon(API, JSON.stringify({ ev: ev, src: src })); } catch (e) {} }
+  try { seen = localStorage.getItem("seen"); localStorage.setItem("seen", "1"); } catch (e) {}
+  if (!seen) send("visitor");
+  send("view");
+  document.querySelectorAll(".buy-btn").forEach(function (a) { a.addEventListener("click", function () { send("buy"); }); });
+})();
+</script>
+</body>
+</html>

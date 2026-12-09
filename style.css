@@ -24,7 +24,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 17px/1.6 "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 17px/1.6 "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Malgun Gothic", "Noto Sans CJK SC", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -45,6 +45,16 @@ img { display: block; max-width: 100%; height: auto; }
 .bar nav { display: flex; gap: 22px; align-items: center; font-size: 15px; color: var(--muted); }
 .bar nav a { text-decoration: none; }
 .bar nav a:hover { color: var(--text); }
+
+/* language menu */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.lang select {
+  appearance: none; -webkit-appearance: none; height: 34px; padding: 0 28px 0 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a1a1aa' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;
+  color: var(--muted); font: inherit; font-size: 14px;
+}
+.lang select:hover { color: var(--text); }
+.lang select option { background: var(--surface-2); color: var(--text); }
 
 /* buttons */
 .buy-btn {
@@ -75,52 +85,81 @@ img { display: block; max-width: 100%; height: auto; }
 }
 h1 {
   position: relative; margin: 0; max-width: 900px;
-  font-size: clamp(2.2rem, 5.2vw, 3.9rem); line-height: 1.06; letter-spacing: -0.035em; font-weight: 650;
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.08; letter-spacing: -0.035em; font-weight: 650;
 }
-.lead { position: relative; margin: 22px 0 0; max-width: var(--measure); font-size: 1.2rem; line-height: 1.55; color: var(--muted); }
+.lead { position: relative; margin: 26px 0 0; max-width: var(--measure); font-size: 1.2rem; line-height: 1.55; color: var(--muted); }
 .lead a { color: var(--text); }
 .what { position: relative; margin: 18px 0 0; max-width: var(--measure); font-size: 1.2rem; line-height: 1.55; color: var(--text); }
 .cta { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 34px; }
 .cta .terms { font-size: 15px; color: var(--faint); }
 
 
+/* the one line under the chart that says what this is */
+.hero-line { position: relative; margin: 8px auto 0; max-width: 760px; font-size: clamp(1.2rem, 2.2vw, 1.5rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; color: var(--text); }
+.hero .cta { margin-top: 26px; }
+
+/* hero lines under the headline */
+.hero-sub { position: relative; margin: 22px auto 0; max-width: 760px; font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; color: var(--text); }
+.proofline { position: relative; margin: 16px auto 0; font-size: 1.05rem; color: var(--muted); }
+.proofline b { color: var(--good); font-weight: 650; }
+
 /* centred hero */
 .hero .center { text-align: center; }
-.hero .center h1 { margin-left: auto; margin-right: auto; max-width: 960px; }
+.hero .center h1 { margin-left: auto; margin-right: auto; max-width: 1000px; }
 .hero .center .lead, .hero .center .what { margin-left: auto; margin-right: auto; }
 .cta.center { justify-content: center; }
 
-/* the live Steam chart in the hero */
-.flood {
-  position: relative; margin: 64px 0 0; padding: 18px 18px 8px; border-radius: 18px; border: 1px solid var(--line);
-  background: radial-gradient(420px circle at var(--mx, 85%) var(--my, 20%), rgba(139, 125, 255, 0.14), transparent 65%), var(--surface);
-  box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.9), 0 0 140px -50px rgba(139, 125, 255, 0.35);
-  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.25s ease-out; cursor: crosshair; touch-action: pan-y;
-}
-.flood svg { display: block; width: 100%; height: auto; overflow: visible; }
-.flood-head { display: flex; justify-content: space-between; padding: 0 6px 4px; font-size: 13px; color: var(--faint); }
-.flood-head a { color: var(--faint); }
-.fl-grid { stroke: rgba(255, 255, 255, 0.06); stroke-width: 1; }
-.fl-axis { fill: #6b6b75; font-size: 12px; font-family: inherit; }
+/* the hero chart: full width, no card; it reads as the tide of new Steam games under the headline */
+.flood { position: relative; margin: 30px 0 0; width: 100%; cursor: crosshair; touch-action: pan-y; }
+.flood svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.flood-label { display: flex; align-items: center; gap: 8px; max-width: var(--wide); margin: 0 auto; padding: 0 24px;
+               font-size: 14px; color: var(--muted); }
+.flood-label .ic { width: 17px; height: 17px; color: var(--text); }
+.flood-label a { margin-left: 4px; color: var(--faint); font-size: 12.5px; }
+.fl-calm { stroke: #6d8cff; stroke-width: 3; opacity: 0.55; }
+.fl-tick { stroke: rgba(255, 255, 255, 0.18); stroke-width: 1; }
+.fl-year { fill: #6b6b75; font-size: 12.5px; font-family: inherit; }
+.fl-num { fill: #fff; font-size: 30px; font-weight: 650; letter-spacing: -0.02em; font-family: inherit; }
+.fl-num-s { fill: #d4d4d8; font-size: 18px; font-weight: 600; font-family: inherit; }
+.fl-cap { fill: #8b8b95; font-size: 12.5px; font-family: inherit; }
+.fl-cap.hot { fill: #ff8a6b; font-weight: 600; }
 .fl-launch { stroke: rgba(74, 222, 128, 0.55); stroke-width: 1.5; stroke-dasharray: 4 5; }
 .fl-launch-label { fill: #4ade80; font-size: 12.5px; font-weight: 600; font-family: inherit; }
 .fl-cross { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; transition: opacity 0.15s; }
-.fl-dot { fill: #fff; stroke: #ff6b4a; stroke-width: 3; }
+.fl-dot { fill: #fff; stroke: #ff6b4a; stroke-width: 3; transition: opacity 0.15s; }
 .fl-end { fill: #ff6b4a; }
 .fl-pulse { fill: none; stroke: #ff6b4a; stroke-width: 2; opacity: 0.6; transform-box: fill-box; transform-origin: center; animation: fl-pulse 2.2s ease-out infinite; }
 @keyframes fl-pulse { from { transform: scale(0.5); opacity: 0.8; } to { transform: scale(2.2); opacity: 0; } }
 .flood-tip {
   position: absolute; z-index: 2; transform: translate(14px, -50%); pointer-events: none; white-space: nowrap; text-align: left;
-  margin-top: 18px; padding: 10px 14px; border-radius: 10px; background: rgba(24, 24, 28, 0.92); border: 1px solid var(--line);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); font-size: 13px; color: var(--muted); backdrop-filter: blur(6px);
-  transition: left 0.12s ease-out, top 0.12s ease-out;
+  margin-top: 26px; padding: 10px 14px; border-radius: 10px; background: rgba(24, 24, 28, 0.94); border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); font-size: 13px; color: var(--muted); opacity: 0; transition: opacity 0.15s;
 }
+.flood-tip.on { opacity: 1; }
 .flood-tip.flip { transform: translate(calc(-100% - 14px), -50%); }
 .flood-tip b { display: block; font-size: 22px; letter-spacing: -0.02em; color: var(--text); }
 .flood-tip span { display: block; }
-.flood-tip em { display: block; margin-top: 4px; font-style: normal; color: #ff8a6b; font-weight: 600; }
-@media (prefers-reduced-motion: reduce) { .flood { transform: none; } .fl-pulse { animation: none; } }
+.flood-tip em { display: block; margin-top: 4px; font-style: normal; color: #4ade80; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .fl-pulse { animation: none; } }
+
+/* Buy, with the terms and payment marks beside it */
+.cta-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; text-align: left; }
+.cta-meta .terms { font-size: 14px; }
+.pay.inline { margin: 0; gap: 4px 12px; opacity: 0.55; }
+.pay.inline img { height: 15px; }
+.pay.inline img.wide { height: 28px; margin: -7px -4px; }
+.pay.inline .apay { font-size: 13px; }
+.pay.inline .apay img { height: 13px; margin-top: -2px; }
+.pay.inline .txt { font-size: 12px; }
+.pay.inline .stripe { font-size: 13.5px; }
+
+/* icons: one quiet line set, brand marks in grey (Claude in its orange) */
+.ic { display: inline-block; vertical-align: middle; }
+.claude { color: #d97757 !important; }
+.works { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 26px; margin-top: 40px; color: var(--muted); font-size: 14.5px; }
+.works-label { color: var(--faint); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+.works .bi { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.works .bi .ic { width: 18px; height: 18px; }
 
 /* framed screenshots */
 .shot { margin: 0; }
@@ -171,15 +210,20 @@ h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; font-weight: 600; }
 .except li:first-child { border-top: 0; }
 
 /* what you get */
-.get { margin: 36px 0 0; padding: 0; list-style: none; counter-reset: get; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--line); }
-.get li { counter-increment: get; position: relative; padding: 22px 0 22px 44px; border-bottom: 1px solid var(--line); }
-.get li::before { content: counter(get); position: absolute; left: 0; top: 22px; width: 28px; height: 28px; border-radius: 50%;
-  border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--muted); }
+.get { margin: 36px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--line); }
+.get li { position: relative; padding: 22px 0 22px 46px; border-bottom: 1px solid var(--line); }
+.get .gi { position: absolute; left: 0; top: 20px; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+           background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+.get .gi .ic { width: 17px; height: 17px; }
 .get p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
 
 /* need / get */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .plain { margin: 22px 0 0; padding-left: 1.2em; color: var(--muted); font-size: 1.05rem; }
+.plain.icons { padding: 0; list-style: none; }
+.plain.icons li { display: flex; gap: 12px; align-items: flex-start; }
+.plain.icons li > span { flex: none; margin-top: 3px; color: var(--muted); }
+.plain.icons .ic { width: 18px; height: 18px; display: block; }
 .plain li { margin: 8px 0; }
 .plain li::marker { color: var(--faint); }
 
@@ -193,7 +237,10 @@ h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; font-weight: 600; }
 /* the 10 tools */
 .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 36px; border-top: 1px solid var(--line); }
 .tools div { padding: 20px 0; border-bottom: 1px solid var(--line); }
-.tools p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
+.tools p { margin: 4px 0 0 28px; color: var(--muted); font-size: 15.5px; }
+.tools h3 { display: flex; align-items: center; gap: 10px; }
+.tools .ti { color: var(--muted); display: inline-flex; }
+.tools .ti .ic { width: 18px; height: 18px; }
 
 /* question */
 .qa { max-width: var(--measure); }
@@ -201,7 +248,8 @@ h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; font-weight: 600; }
 .qa p { margin: 12px 0 0; color: var(--muted); font-size: 1.1rem; }
 .why-list { margin: 20px 0 0; padding: 0; list-style: none; }
 .why-list li { position: relative; padding: 10px 0 10px 30px; border-top: 1px solid var(--line-soft); font-size: 1.05rem; }
-.why-list li::before { content: ""; position: absolute; left: 4px; top: 19px; width: 10px; height: 10px; border-radius: 50%; background: var(--good); box-shadow: 0 0 12px rgba(74, 222, 128, 0.5); }
+.why-list .wc { position: absolute; left: 0; top: 11px; color: var(--good); }
+.why-list .wc .ic { width: 18px; height: 18px; display: block; }
 
 /* closing offer */
 .offer { margin-top: 0; text-align: center; padding: 64px 24px; border: 1px solid var(--line); border-radius: 20px;
@@ -251,7 +299,8 @@ footer { margin-top: 120px; border-top: 1px solid var(--line-soft); padding: 26p
   .wrap { padding: 0 16px; }
   .hero { padding-top: 56px; }
   .hero .shot { margin-top: 40px; }
-  .flood { margin-top: 40px; padding: 12px 6px 4px; }
+  .cta { flex-direction: column; }
+  .cta-meta { align-items: center; text-align: center; }
   .flood-tip { font-size: 12px; padding: 8px 10px; }
   .flood-tip b { font-size: 18px; }
   section { padding-top: 88px; }
@@ -261,6 +310,12 @@ footer { margin-top: 120px; border-top: 1px solid var(--line-soft); padding: 26p
   .bar nav .li { display: none; }
   .li-card { display: none; }
 }
+
+/* wrapping: whole phrases in Japanese, Chinese and Korean; balanced headline lines everywhere */
+h1, h2, .hero-sub, .hero-line { text-wrap: balance; }
+:lang(ja), :lang(zh-Hans), :lang(ko) { word-break: auto-phrase; line-break: strict; }
+:lang(ko) { word-break: keep-all; }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }

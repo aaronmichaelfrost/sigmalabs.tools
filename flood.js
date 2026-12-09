@@ -1,4 +1,5 @@
-// The hero chart: games released on Steam per month (SteamDB), drawn as SVG, following the mouse.
+// The hero chart: new games on Steam each month (SteamDB), full width under the headline, labelled on the curve,
+// with a crosshair that follows the mouse.
 (function () {
   var D = [["2024-01",1236],["2024-02",1465],["2024-03",1416],["2024-04",1377],["2024-05",1577],["2024-06",1441],
     ["2024-07",1570],["2024-08",1677],["2024-09",1442],["2024-10",1798],["2024-11",1792],["2024-12",1615],
@@ -7,13 +8,29 @@
     ["2026-01",1608],["2026-02",1750],["2026-03",2409],["2026-04",2219],["2026-05",1914],["2026-06",2094],
     ["2026-07",2616],["2026-08",2788],["2026-09",2917],["2026-10",3867],["2026-11",5584]];
   var LAUNCH = "2026-10";  // our first game came out October 1
-  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var NS = "http://www.w3.org/2000/svg";
   var fig = document.getElementById("flood");
   if (!fig) return;
-  var svg = fig.querySelector("svg"), tip = fig.querySelector(".flood-tip");
+  var LANG = fig.getAttribute("data-lang") || "en";
+  var T = {
+    perMonth: fig.getAttribute("data-per-month") || "new games a month",
+    released: fig.getAttribute("data-released") || "new games",
+    launch: fig.getAttribute("data-launch") || "Our first game launches",
+    launchShort: fig.getAttribute("data-launch-short") || "Our launch"
+  };
+  var svg = fig.querySelector("svg.chart"), tip = fig.querySelector(".flood-tip");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var W, H, pad, pts = [], cross, dot, drawn = false, last = D.length - 1, launchI = 0;
+  var fmtMonth, fmtYear;
+  try {
+    fmtMonth = new Intl.DateTimeFormat(LANG, { month: "short", year: "numeric", timeZone: "UTC" });
+    fmtYear = new Intl.DateTimeFormat(LANG, { year: "numeric", timeZone: "UTC" });
+  } catch (e) {
+    fmtMonth = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
+    fmtYear = new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "UTC" });
+  }
+  var num = function (n) { return n.toLocaleString(LANG); };
+  var date = function (ym) { return new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5) - 1, 1)); };
+  var W, H, pts = [], cross, dot, drawn = false, last = D.length - 1, launchI = 0, x0, x1;
   D.forEach(function (d, i) { if (d[0] === LAUNCH) launchI = i; });
 
   function el(name, attrs, parent) {
@@ -22,10 +39,7 @@
     (parent || svg).appendChild(e);
     return e;
   }
-  function month(ym, long) {
-    var m = MONTHS[+ym.slice(5) - 1];
-    return long ? m + " " + ym.slice(0, 4) : m + " ’" + ym.slice(2, 4);
-  }
+  function text(attrs, str, parent) { var t = el("text", attrs, parent); t.textContent = str; return t; }
   function smooth(p) {  // monotone cubic through the points, so the curve never overshoots a month
     var n = p.length, dx = [], m = [], t = [], i;
     for (i = 0; i < n - 1; i++) { dx[i] = p[i + 1][0] - p[i][0]; m[i] = (p[i + 1][1] - p[i][1]) / dx[i]; }
@@ -47,58 +61,75 @@
 
   function draw() {
     W = fig.clientWidth;
-    var narrow = W < 600;
-    H = Math.round(Math.max(240, Math.min(400, W * 0.36)));
-    pad = { l: narrow ? 34 : 46, r: narrow ? 16 : 28, t: 30, b: 34 };
+    var narrow = W < 640;
+    H = Math.round(Math.max(260, Math.min(440, W * 0.27)));
+    // the curve runs inside the page's column, with room on the right for the end label
+    var col = Math.min(W, 1120);
+    x0 = (W - col) / 2 + (narrow ? 16 : 24);
+    x1 = (W + col) / 2 - (narrow ? 86 : 150);
+    var top = narrow ? 70 : 64, base = H - 40;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("width", W);
     svg.setAttribute("height", H);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var x = function (i) { return pad.l + i * (W - pad.l - pad.r) / (D.length - 1); };
-    var y = function (v) { return pad.t + (1 - v / 6000) * (H - pad.t - pad.b); };
+    var x = function (i) { return x0 + i * (x1 - x0) / (D.length - 1); };
+    var y = function (v) { return top + (1 - v / 5584) * (base - top); };
     pts = D.map(function (d, i) { return [x(i), y(d[1])]; });
 
     var defs = el("defs", {});
     var lg = el("linearGradient", { id: "fl-line", x1: "0", y1: "0", x2: "1", y2: "0" }, defs);
     el("stop", { offset: "0", "stop-color": "#6d8cff" }, lg);
-    el("stop", { offset: "0.7", "stop-color": "#a78bfa" }, lg);
+    el("stop", { offset: "0.72", "stop-color": "#a78bfa" }, lg);
     el("stop", { offset: "1", "stop-color": "#ff6b4a" }, lg);
     var ag = el("linearGradient", { id: "fl-area", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-    el("stop", { offset: "0", "stop-color": "#8b7dff", "stop-opacity": "0.30" }, ag);
+    el("stop", { offset: "0", "stop-color": "#8b7dff", "stop-opacity": "0.34" }, ag);
     el("stop", { offset: "1", "stop-color": "#8b7dff", "stop-opacity": "0" }, ag);
-    var glow = el("filter", { id: "fl-glow", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
-    el("feGaussianBlur", { stdDeviation: "6", result: "b" }, glow);
+    var glow = el("filter", { id: "fl-glow", x: "-20%", y: "-40%", width: "140%", height: "180%" }, defs);
+    el("feGaussianBlur", { stdDeviation: "7", result: "b" }, glow);
     var mg = el("feMerge", {}, glow);
     el("feMergeNode", { in: "b" }, mg);
     el("feMergeNode", { in: "SourceGraphic" }, mg);
 
-    for (var v = 1000; v <= 6000; v += 1000) {
-      el("line", { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), class: "fl-grid" });
-      el("text", { x: pad.l - 10, y: y(v) + 4, class: "fl-axis", "text-anchor": "end" }).textContent = (v / 1000) + "k";
-    }
+    // the area runs to both edges of the screen, so the rise reads as a tide coming in
+    var curve = smooth(pts);
+    // the calm water comes in from the left edge (fading in), the area stops under the latest month
+    var fade = el("linearGradient", { id: "fl-fade", x1: "0", y1: "0", x2: String(W), y2: "0", gradientUnits: "userSpaceOnUse" }, defs);
+    el("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": "0" }, fade);
+    el("stop", { offset: String(Math.max(0.05, x0 / W)), "stop-color": "#fff", "stop-opacity": "1" }, fade);
+    el("stop", { offset: "1", "stop-color": "#fff", "stop-opacity": "1" }, fade);
+    var mask = el("mask", { id: "fl-mask" }, defs);
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#fl-fade)" }, mask);
+    var area = "M0," + pts[0][1] + " L" + curve.slice(1) + " L" + pts[last][0] + "," + base + " L0," + base + " Z";
+    var areaEl = el("path", { d: area, fill: "url(#fl-area)", mask: "url(#fl-mask)" });
+    el("line", { x1: 0, x2: pts[0][0], y1: pts[0][1], y2: pts[0][1], class: "fl-calm", mask: "url(#fl-mask)" });
+    var line = el("path", { d: curve, fill: "none", stroke: "url(#fl-line)", "stroke-width": "3", "stroke-linecap": "round", filter: "url(#fl-glow)" });
+
+    // years under the curve, instead of an axis
     D.forEach(function (d, i) {
-      var mm = +d[0].slice(5);
-      if (mm === 1 || (!narrow && mm === 7)) {
-        el("text", { x: x(i), y: H - 10, class: "fl-axis", "text-anchor": "middle" }).textContent = month(d[0]);
+      if (+d[0].slice(5) === 1) {
+        el("line", { x1: x(i), x2: x(i), y1: base + 6, y2: base + 12, class: "fl-tick" });
+        text({ x: x(i) + 6, y: base + 26, class: "fl-year" }, fmtYear.format(date(d[0])));
       }
     });
 
+    // the curve, labelled where it starts and where it ends
+    text({ x: pts[0][0], y: pts[0][1] + 30, class: "fl-num-s" }, num(D[0][1]));
+    text({ x: pts[0][0], y: pts[0][1] + 48, class: "fl-cap" }, T.perMonth);
+    var ex = pts[last][0] + 26;
+    text({ x: ex, y: pts[last][1] + 18, class: "fl-num" }, num(D[last][1]));
+    text({ x: ex, y: pts[last][1] + 40, class: "fl-cap hot" }, T.released);
+    text({ x: ex, y: pts[last][1] + 58, class: "fl-cap" }, fmtMonth.format(date(D[last][0])));
+
     // our launch
     var lx = x(launchI);
-    el("line", { x1: lx, x2: lx, y1: pad.t - 6, y2: H - pad.b, class: "fl-launch" });
-    var lt = el("text", { x: lx - 8, y: H - pad.b - 10, class: "fl-launch-label", "text-anchor": "end" });
-    lt.textContent = narrow ? "Our launch" : "Our first game launches";
+    el("line", { x1: lx, x2: lx, y1: pts[launchI][1] + 10, y2: base, class: "fl-launch" });
+    text({ x: lx - 8, y: base - 8, class: "fl-launch-label", "text-anchor": "end" }, narrow ? T.launchShort : T.launch);
 
-    var area = smooth(pts) + " L" + pts[last][0] + "," + (H - pad.b) + " L" + pts[0][0] + "," + (H - pad.b) + " Z";
-    var areaEl = el("path", { d: area, fill: "url(#fl-area)", class: "fl-areafill" });
-    var line = el("path", { d: smooth(pts), fill: "none", stroke: "url(#fl-line)", "stroke-width": "3", "stroke-linecap": "round", filter: "url(#fl-glow)" });
-
-    // the latest month, always marked
-    el("circle", { cx: pts[last][0], cy: pts[last][1], r: 11, class: "fl-pulse" });
-    el("circle", { cx: pts[last][0], cy: pts[last][1], r: 4.5, class: "fl-end" });
-
-    cross = el("line", { x1: 0, x2: 0, y1: pad.t - 6, y2: H - pad.b, class: "fl-cross" });
+    el("circle", { cx: pts[last][0], cy: pts[last][1], r: 12, class: "fl-pulse" });
+    el("circle", { cx: pts[last][0], cy: pts[last][1], r: 5, class: "fl-end" });
+    cross = el("line", { x1: 0, x2: 0, y1: top - 10, y2: base, class: "fl-cross" });
     dot = el("circle", { r: 5.5, class: "fl-dot" });
+    cross.style.opacity = 0; dot.style.opacity = 0;
 
     if (!drawn && !still) {
       var len = line.getTotalLength();
@@ -106,48 +137,43 @@
       line.style.strokeDashoffset = len;
       areaEl.style.opacity = 0;
       requestAnimationFrame(function () {
-        line.style.transition = "stroke-dashoffset 1.8s cubic-bezier(.6,.1,.2,1)";
-        areaEl.style.transition = "opacity 1.2s ease 0.9s";
+        line.style.transition = "stroke-dashoffset 2s cubic-bezier(.6,.1,.2,1)";
+        areaEl.style.transition = "opacity 1.4s ease 1s";
         line.style.strokeDashoffset = 0;
         areaEl.style.opacity = 1;
       });
     }
     drawn = true;
-    focus(last, false);
   }
 
-  function focus(i, hovering) {
+  function focus(i) {
     var p = pts[i], d = D[i];
     cross.setAttribute("x1", p[0]); cross.setAttribute("x2", p[0]);
-    cross.style.opacity = hovering ? 1 : 0;
     dot.setAttribute("cx", p[0]); dot.setAttribute("cy", p[1]);
-    var note = i === launchI ? "<em>Our first game launches</em>" : (i === last ? "<em>About 3x a normal month</em>" : "");
-    tip.innerHTML = "<b>" + d[1].toLocaleString("en-US") + "</b> games released<span>" + month(d[0], true) + "</span>" + note;
-    var left = p[0] / W * 100, top = p[1] / H * 100;
-    tip.style.left = left + "%";
-    tip.style.top = top + "%";
-    tip.classList.toggle("flip", p[0] > W - 190);
+    cross.style.opacity = 1; dot.style.opacity = 1;
+    tip.textContent = "";
+    var b = document.createElement("b"); b.textContent = num(d[1]); tip.appendChild(b);
+    tip.appendChild(document.createTextNode(T.released));
+    var s = document.createElement("span"); s.textContent = fmtMonth.format(date(d[0])); tip.appendChild(s);
+    if (i === launchI) { var e = document.createElement("em"); e.textContent = T.launch; tip.appendChild(e); }
+    tip.style.left = (p[0] / W * 100) + "%";
+    tip.style.top = (p[1] / H * 100) + "%";
+    tip.classList.toggle("flip", p[0] > W - 220);
+    tip.classList.add("on");
+  }
+  function blur() {
+    cross.style.opacity = 0; dot.style.opacity = 0; tip.classList.remove("on");
   }
 
   fig.addEventListener("pointermove", function (e) {
     var r = svg.getBoundingClientRect();
     var px = (e.clientX - r.left) * W / r.width;
-    var i = Math.round((px - pad.l) / ((W - pad.l - pad.r) / (D.length - 1)));
-    focus(Math.max(0, Math.min(last, i)), true);
-    var fr = fig.getBoundingClientRect();
-    var mx = (e.clientX - fr.left) / fr.width, my = (e.clientY - fr.top) / fr.height;
-    fig.style.setProperty("--mx", (mx * 100).toFixed(1) + "%");
-    fig.style.setProperty("--my", (my * 100).toFixed(1) + "%");
-    if (!still) {
-      fig.style.setProperty("--ry", ((mx - 0.5) * 4).toFixed(2) + "deg");
-      fig.style.setProperty("--rx", ((0.5 - my) * 3).toFixed(2) + "deg");
-    }
+    if (px < x0 - 20 || px > x1 + 20) { blur(); return; }
+    var i = Math.round((px - x0) / ((x1 - x0) / (D.length - 1)));
+    focus(Math.max(0, Math.min(last, i)));
+    fig.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
   });
-  fig.addEventListener("pointerleave", function () {
-    focus(last, false);
-    fig.style.setProperty("--rx", "0deg");
-    fig.style.setProperty("--ry", "0deg");
-  });
+  fig.addEventListener("pointerleave", blur);
   var t;
   window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(draw, 120); });
   draw();
