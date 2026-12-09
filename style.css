@@ -889,6 +889,16 @@ html { overflow-x: hidden; }
 /* the line under a folded heading keeps the look of a section's sub line */
 .fold-in > .sub { margin: 14px auto 0; max-width: var(--measure); font-size: 1.1rem; color: var(--muted); text-align: center; }
 
+/* ---------- the phone's first screen: headline, chart, the line, the product, the button. The rest waits further down. ---------- */
+@media (max-width: 600px) {
+  .hero { padding-bottom: 46px; }
+  .hero .cta-meta .pay, .hero .works { display: none; }
+  .hero .cta-meta { margin-top: 2px; }
+  .hero > .mogs .mog { bottom: -64px; }
+  .product-sub { margin-top: 10px; }
+  .cta.stack { margin-top: 22px; }
+}
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
