@@ -5,7 +5,7 @@
   if (!cv || !cv.getContext) return;
   var hero = cv.parentElement, ctx = cv.getContext("2d");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var GAP = 28, REACH = 230, PULL = 2.6, SPRING = 0.055, DAMP = 0.84;
+  var GAP = 28, REACH = 230;
   var W = 0, H = 0, dpr = 1, dots = [], raf = 0, on = false;
   var px = -1e4, py = -1e4, tx = -1e4, ty = -1e4;  // the field's magnet (px) glides after the pointer (tx)
 
@@ -56,22 +56,24 @@
     px += (tx - px) * 0.14; py += (ty - py) * 0.14;
     var busy = on && (Math.abs(tx - px) > 0.3 || Math.abs(ty - py) > 0.3);
     for (var i = 0; i < dots.length; i++) {
-      var d = dots[i], fx = 0, fy = 0;
+      var d = dots[i], gx = d.hx, gy = d.hy;
       if (on) {
-        var mx = px - d.x, my = py - d.y, dist = Math.sqrt(mx * mx + my * my) + 0.01;
+        // each dot's goal leans toward the magnet from its HOME, never past it: no dot can overshoot and jitter
+        var mx = px - d.hx, my = py - d.hy, dist = Math.sqrt(mx * mx + my * my) + 0.01;
         if (dist < REACH) {
           var f = 1 - dist / REACH;
-          f = f * f * PULL;
-          fx = mx / dist * f; fy = my / dist * f;
+          f = f * f * (3 - 2 * f);                      // smooth falloff
+          var pull = Math.min(dist * 0.45, 26) * f;    // at most 45% of the way, 26 px
+          gx += mx / dist * pull; gy += my / dist * pull;
         }
       }
-      d.vx = (d.vx + (d.hx - d.x) * SPRING + fx) * DAMP;
-      d.vy = (d.vy + (d.hy - d.y) * SPRING + fy) * DAMP;
+      d.vx = (d.vx + (gx - d.x) * 0.16) * 0.72;      // a critically damped ease to the goal
+      d.vy = (d.vy + (gy - d.y) * 0.16) * 0.72;
       d.x += d.vx; d.y += d.vy;
-      if (Math.abs(d.vx) > 0.02 || Math.abs(d.vy) > 0.02 || Math.abs(d.x - d.hx) > 0.05) busy = true;
+      if (Math.abs(d.vx) > 0.02 || Math.abs(d.vy) > 0.02 || Math.abs(d.x - gx) > 0.05 || Math.abs(d.y - gy) > 0.05) busy = true;
     }
     draw();
-    if (busy || on) raf = requestAnimationFrame(step);
+    if (busy) raf = requestAnimationFrame(step);
   }
   function wake() { if (!raf) raf = requestAnimationFrame(step); }
 
