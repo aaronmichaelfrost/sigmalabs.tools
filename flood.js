@@ -60,7 +60,7 @@
   function draw() {
     W = fig.clientWidth;
     var narrow = W < 640;
-    H = Math.round(Math.max(200, Math.min(250, W * 0.165)));  // low and wide: the headline and the button share the first screen
+    H = narrow ? 236 : Math.round(Math.max(200, Math.min(250, W * 0.165)));  // a phone gives the spike room to climb  // low and wide: the headline and the button share the first screen
     // the curve runs inside the page's column, with room on the right for the end label
     var col = Math.min(W, 1120);
     x0 = (W - col) / 2 + (narrow ? 16 : 28);   // the curve sits centred in the page's column, labels inside it

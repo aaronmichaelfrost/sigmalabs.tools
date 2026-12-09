@@ -924,6 +924,50 @@ html { overflow-x: hidden; }
   .offer-facts span + span::before { display: none; }
 }
 
+/* ---------- the hero's product block: nothing of its own on a wide screen, one glass card on a phone ---------- */
+.hero-card { display: contents; }
+/* ---------- the phone hero, in two beats with room to breathe.
+   First screen: the headline and the chart. Then the line alone, the two figures rising in open space, and the product with
+   its button in one glass card they stand behind. ---------- */
+@media (max-width: 600px) {
+  .bar .wrap { height: 56px; }
+  .lang-btn { width: 36px; height: 36px; padding: 0; justify-content: center; }
+  .lang-btn span, .lang-btn .ic:last-child { display: none; }
+  .lang-btn .ic { width: 17px; height: 17px; }
+  .hero { padding: 52px 0 44px; }
+  .hero h1 { font-size: 2.3rem; line-height: 1.06; }
+  .flood { display: flex; flex-direction: column; margin-top: 34px; }
+  .flood-label { order: 2; margin-top: 10px; font-size: 12px; color: var(--faint); }
+  .flood-label a { color: var(--faint); } .flood-label .ic { width: 13px; height: 13px; color: var(--faint); }
+  .hero-line { margin-top: 84px; font-size: 1.75rem; line-height: 1.14; }
+  .hero-card { display: block; position: relative; margin: 168px 0 0; padding: 24px 18px 18px; border-radius: 26px; text-align: center;
+               background: rgba(255, 255, 255, 0.04);
+               -webkit-backdrop-filter: blur(14px) saturate(170%) brightness(1.1); backdrop-filter: blur(14px) saturate(170%) brightness(1.1);
+               box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.3), inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+                           inset 8px 8px 22px -14px rgba(255, 255, 255, 0.22); }
+  .hero-card .product-line { display: flex; justify-content: center; max-width: none; margin: 0; padding: 0; border-radius: 0; font-size: 15.5px;
+                             background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero-card .product-line::before { display: none; }
+  .hero-card .product-line b { white-space: normal; overflow: visible; }
+  .hero-card .product-sub { margin: 10px auto 0; max-width: 300px; font-size: 14.5px; line-height: 1.5; }
+  .hero-card .cta.stack { margin-top: 20px; }
+  .hero-card .buy-btn.big { width: 100%; height: 54px; padding: 0; }
+  .hero-card .cta-meta { margin-top: 12px; }
+  .hero > .mogs { bottom: calc(var(--lift, 330px) - 46px); height: 210px; overflow: visible; }
+  .hero > .mogs .mog { --o: 0.95; bottom: 0; }
+  .hero > .mogs .mog.a { left: 6%; }
+  .hero > .mogs .mog.b { right: 6%; }
+}
+
+/* the product's name in the phone hero card: the flask, the name, and what you get under it */
+@media (max-width: 600px) {
+  .hero-card .product-line { flex-direction: column; align-items: center; gap: 10px; }
+  .hero-card .product-line .prod-ic .ic { width: 26px; height: 26px; }
+  .hero-card .product-line b { display: block; text-align: center; font-size: 1.12rem; line-height: 1.3; }
+  .hero-card .product-line .dash { display: none; }
+  .hero-card .product-line .tier { display: block; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+}
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }

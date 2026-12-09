@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/style.css?v=85b44529">
+<link rel="stylesheet" href="/style.css?v=af7b4770">
 </head>
 <body>
 <canvas class="field" aria-hidden="true"></canvas>
@@ -83,11 +83,13 @@
   </figure>
   <div class="wrap center">
     <p class="hero-line">У нас есть инструменты, чтобы <span class='hl'>замоггать</span> их халтуру в пустоту.</p>
-    <p class="product-line"><span class="prod-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 14.2c1.4-.9 2.7-.9 4.1 0s2.7.9 4.1 0l2 3.6a1.1 1.1 0 0 1-.95 1.65H6.85a1.1 1.1 0 0 1-.95-1.65z" fill="currentColor" stroke="none" /> <circle cx="12.7" cy="10.9" r="0.95" fill="currentColor" stroke="none" /> <circle cx="11.2" cy="8.3" r="0.6" fill="currentColor" stroke="none" /> <path d="M9 3h6" /> <path d="M10.2 3v5.4L4.8 17.7a1.9 1.9 0 0 0 1.65 2.8h11.1a1.9 1.9 0 0 0 1.65-2.8L13.8 8.4V3" /></svg></span><b>Sigma Labs Pro Tools - Пожизненный доступ</b></p>
+    <div class="hero-card">
+    <p class="product-line"><span class="prod-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 14.2c1.4-.9 2.7-.9 4.1 0s2.7.9 4.1 0l2 3.6a1.1 1.1 0 0 1-.95 1.65H6.85a1.1 1.1 0 0 1-.95-1.65z" fill="currentColor" stroke="none" /> <circle cx="12.7" cy="10.9" r="0.95" fill="currentColor" stroke="none" /> <circle cx="11.2" cy="8.3" r="0.6" fill="currentColor" stroke="none" /> <path d="M9 3h6" /> <path d="M10.2 3v5.4L4.8 17.7a1.9 1.9 0 0 0 1.65 2.8h11.1a1.9 1.9 0 0 0 1.65-2.8L13.8 8.4V3" /></svg></span><b>Sigma Labs Pro Tools<span class="dash"> - </span><span class="tier">Пожизненный доступ</span></b></p>
     <p class="product-sub">Передовые инструменты, стоящие за нашим релизом октября 2026 года (184 000 $) и 2 будущими играми.</p>
     <div class="cta stack">
       <a class="buy-btn big" href="https://buy.polar.sh/polar_cl_pYZRFrND7sh9ihQdL5jMnImenIJ2M4Eci3k9K24hnaM">Ваше за 99 $</a>
       <div class="cta-meta"><span class="terms">Разовая оплата &middot; возврат 14 дней</span><div class="pay inline" role="img" aria-label="Оплата через Stripe: Visa, Mastercard, American Express, Apple Pay или Google Pay"><img class="wide" src="/img/pay/visa.svg" alt="" width="24" height="24"><img src="/img/pay/mastercard.svg" alt="" width="24" height="24"><img src="/img/pay/americanexpress.svg" alt="" width="24" height="24"><span class="apay"><img src="/img/pay/apple.svg" alt="" width="24" height="24">Pay</span><img class="wide" src="/img/pay/googlepay.svg" alt="" width="24" height="24"><img class="sq" src="/img/pay/stripe.svg" alt="" width="24" height="24"></div></div>
+    </div>
     </div>
   </div>
   <div class="wrap">
@@ -264,7 +266,7 @@
   <div class="wrap">&copy; 2026 Sigma Labs &middot; График: <a href="https://steamdb.info/stats/releases/">SteamDB</a> &middot; Не связано с Blizzard Entertainment и не одобрено ею</div>
 </footer>
 
-<script src="/flood.js?v=6a193c1b"></script>
+<script src="/flood.js?v=23fba605"></script>
 <script src="/field.js?v=932c60c2"></script>
 <script>
 (function () {
@@ -448,6 +450,16 @@ box.addEventListener("wheel", function (e) {
   var line = document.querySelector(".hero-line"), hl = line && line.querySelector(".hl"), card = document.querySelector(".offer");
   var sets = [hero, end].filter(Boolean);
   if (!sets.length) return;
+  var heroEl = document.querySelector(".hero"), cardEl = document.querySelector(".hero-card"), phone = window.matchMedia("(max-width: 600px)");
+  function lift() {
+    if (!hero || !heroEl || !cardEl) return;
+    if (!phone.matches) { hero.style.removeProperty("--lift"); return; }
+    hero.style.setProperty("--lift", Math.round(heroEl.getBoundingClientRect().bottom - cardEl.getBoundingClientRect().top) + "px");
+  }
+  lift();
+  window.addEventListener("resize", lift);
+  window.addEventListener("load", lift);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lift);
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function up(m) {
     if (!m || m.classList.contains("up")) return;
