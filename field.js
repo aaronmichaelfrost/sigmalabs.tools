@@ -1,6 +1,6 @@
 // The page's background: one field of dots behind everything, laid on the page itself so it scrolls with the content. The dots
-// near the pointer lean toward it like filings to a magnet and spring back, heating from amber (2024, left on the hero chart)
-// to alarm red (today and the projection, right). Above the chart the dots spell, in red, how many games came out on Steam in
+// near the pointer lean toward it like filings to a magnet and spring back, in white; they turn alarm red only at the
+// chart's right end, where the spike is. Above the chart the dots spell, in red, how many games came out on Steam in
 // the past 7 days. It starts at a week's worth in January 2025, runs most of the way in a second and a half, then the last 30
 // games come in one at a time like a counter that never stops: about one a second at first, slower and slower. Beside it, how
 // many times January 2025's week that is. The Worker (aaronfrost.net/_api, GET /steamweek) counts the week from Steam's store
@@ -145,7 +145,7 @@
   function draw() {
     ctx.clearRect(0, 0, W, H);
     var hot = hotAt(px), p = power, fy = frac();
-    var hr = 255, hg = 176 - hot * 117, hb = 32 + hot * 15;  // the hot colour: amber in the past, alarm red today
+    var hc = Math.pow(hot, 2.5), hr = 235 + hc * 20, hg = 235 - hc * 176, hb = 240 - hc * 193;  // white; alarm red only at today
     var litA = 0.72 + p * 0.2;                                // the number's dots: red, brighter while you're here
     for (var r = 0; r < nrows; r++) {
       var hy = r * GAP + GAP / 2 - fy;
@@ -161,7 +161,7 @@
         var a = 0.06 + heat * (0.16 + hot * 0.12), s = 1.0 + heat * (0.4 + hot * 0.25);  // kept quiet: a background
         if (d.glow > 0.01) {  // part of the number: alarm red
           var k = d.glow;
-          R += (255 - R) * k; G += (59 + d.pop * 90 - G) * k; B += (47 + d.pop * 40 - B) * k;
+          R += (255 - R) * k; G += (59 + d.pop * 110 - G) * k; B += (47 + d.pop * 110 - B) * k;  // a changed digit flares paler red, not orange
           a = Math.max(a, k * Math.min(1, litA + d.pop * 0.4));
           s = s * (1 - k) + k * (3.0 + d.pop * 1.6);
         }

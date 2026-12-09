@@ -77,8 +77,9 @@
 
     var defs = el("defs", {});
     var lg = el("linearGradient", { id: "fl-line", x1: "0", y1: "0", x2: "1", y2: "0" }, defs);
-    el("stop", { offset: "0", "stop-color": "#9aa0a8" }, lg);
-    el("stop", { offset: "0.72", "stop-color": "#ffb020" }, lg);
+    el("stop", { offset: "0", "stop-color": "#a6aab2" }, lg);     // grey all the way...
+    el("stop", { offset: "0.86", "stop-color": "#a6aab2" }, lg);
+    el("stop", { offset: "0.955", "stop-color": "#ff3b2f" }, lg);  // ...red only where it spikes at the end
     el("stop", { offset: "1", "stop-color": "#ff3b2f" }, lg);
     // the flood: the fill heats from grey to alarm red toward the latest months
     var ag = el("linearGradient", { id: "fl-area", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
@@ -97,8 +98,7 @@
     // the fill fades in from the screen's edge and heats up toward the latest month: calm on the left, burning on the right
     var fade = el("linearGradient", { id: "fl-fade", x1: "0", y1: "0", x2: String(W), y2: "0", gradientUnits: "userSpaceOnUse" }, defs);
     el("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": "0" }, fade);
-    el("stop", { offset: String(Math.max(0.05, x0 / W)), "stop-color": "#fff", "stop-opacity": "0.22" }, fade);
-    el("stop", { offset: String((x0 + (x1 - x0) * 0.75) / W), "stop-color": "#fff", "stop-opacity": "0.5" }, fade);
+    el("stop", { offset: String((x0 + (x1 - x0) * 0.84) / W), "stop-color": "#fff", "stop-opacity": "0" }, fade);
     el("stop", { offset: String(x(last) / W), "stop-color": "#fff", "stop-opacity": "1" }, fade);
     var mask = el("mask", { id: "fl-mask" }, defs);
     el("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#fl-fade)" }, mask);
