@@ -1373,6 +1373,23 @@ svg.an { overflow: hidden; }
 .pk-label { margin: 0 0 8px; padding: 0 14px; color: var(--faint); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; text-align: left; }
 @media (max-width: 900px) { .pk-label { margin: 14px 0 6px; } }
 
+/* ---------- the two come up grinning; scroll on a little and the grins go, the bars land: mogged ---------- */
+.mog-face { fill: #040405; opacity: 0; transition: opacity .5s ease; }
+.mogs.up .mog-face { opacity: 0.94; transition-delay: .95s; }
+.mogs.up .mog.b .mog-face { transition-delay: 1.15s; }
+.mogs.mogged .mog-face, .mogs.mogged .mog.b .mog-face { opacity: 0; transition-duration: .22s; transition-delay: 0s; }
+.mogs.end .mog-face { display: none; }
+.mogs.up .mog-bar, .mogs.up .mog.b .mog-bar { transform: scaleX(0); }
+.mogs.mogged .mog-bar { transform: scaleX(1); transition-delay: .16s; }
+.mogs.mogged .mog.b .mog-bar { transform: scaleX(1); transition-delay: .36s; }
+.mogs.up .mog-tag { transition-delay: 1.35s; }
+.mogs.up .mog-arrow { transition-delay: 1.55s; }
+.mogs.up .mog-arrow + .mog-arrow { transition-delay: 1.9s; }
+.mogs.up .mog.b .mog-tag { transition-delay: 1.6s; }
+.mogs.up .mog.b .mog-arrow { transition-delay: 1.8s; }
+.mogs.up .mog.b .mog-arrow + .mog-arrow { transition-delay: 2.15s; }
+@media (prefers-reduced-motion: reduce) { .mog-face { display: none; } .mogs .mog-bar { transform: scaleX(1); } }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
