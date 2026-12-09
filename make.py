@@ -4,8 +4,8 @@
 
 Edit the site in C:/Dev/aaronstools-dev (variant A, Aaron Frost): text in i18n/<lang>.json, layout in src/page.html,
 `python build.py` there, then run this and push both. What it changes for variant B, on every page and language:
-the top bar shows the Sigma Labs logo instead of the name, the tab title, footer, favicon and link-preview image say
-Sigma Labs, the pages' own addresses say sigmalabs.tools, and Buy goes to the sigmalabs.tools checkout link (so Polar shows
+the top bar shows the Sigma Labs logo instead of the name, the tab title, footer and favicon say Sigma Labs (the
+link-preview picture img/og-tools.png is this site's own: render A's src/og.html with ?logo=...&site=sigmalabs.tools), the pages' own addresses say sigmalabs.tools, and Buy goes to the sigmalabs.tools checkout link (so Polar shows
 which site each sale came from). The A/B counts (visitors, views, Buy clicks per site): python C:/Dev/aaronfrost-net/_api/abtest.py
 """
 import os
@@ -41,43 +41,6 @@ def brand(text, name):
                 sys.exit(f"{name}: '{old[:40]}' is missing: update make.py for the change in variant A")
             out = out.replace(old, new)
     return out
-
-
-def og_image():
-    from PIL import Image, ImageDraw, ImageFont
-    W, H, M = 1200, 630, 60
-    with open(os.path.join(A, "index.html"), encoding="utf-8") as f:
-        page = f.read()
-    head = page.split("<h1>", 1)[1].split("</h1>", 1)[0].replace("&amp;", "&")
-    head = " ".join(w for w in head.split() if all(ord(ch) < 0x2000 for ch in w))  # Segoe UI has no emoji
-    img = Image.new("RGB", (W, H), "#fbfbf9")
-    d = ImageDraw.Draw(img)
-    bold = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 46)
-    reg = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 24)
-    lines, cur = [], ""
-    for w in head.split():
-        t = (cur + " " + w).strip()
-        if d.textlength(t, font=bold) > W - 2 * M:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = t
-    lines.append(cur)
-    y = 46
-    for line in lines:
-        d.text((M, y), line, font=bold, fill="#16171a")
-        y += 60
-    chart = Image.open(os.path.join(A, "img", "steam-releases-month.png")).convert("RGB")
-    cw = W - 2 * M
-    chart = chart.resize((cw, round(chart.height * cw / chart.width)), Image.LANCZOS)
-    top = y + 20
-    img.paste(chart.crop((0, 0, cw, min(chart.height, 562 - top))), (M, top))
-    logo = Image.open(os.path.join(HERE, "img", "logo-dark.png")).convert("RGBA")
-    logo = logo.resize((round(logo.width * 40 / logo.height), 40), Image.LANCZOS)
-    img.paste(logo, (M, 576), logo)
-    t = "Chart: SteamDB"
-    d.text((W - M - d.textlength(t, font=reg), 584), t, font=reg, fill="#8a8e95")
-    img.save(os.path.join(HERE, "img", "og-tools.png"), optimize=True)
 
 
 def main():
@@ -119,7 +82,6 @@ def main():
                 pages += 1
     with open(os.path.join(HERE, "style.css"), "a", encoding="utf-8", newline="") as f:
         f.write(CSS_EXTRA)
-    og_image()
     with open(os.path.join(HERE, "CNAME"), "w") as f:
         f.write("sigmalabs.tools\n")
     print(f"built sigmalabs.tools from {A}: {pages} pages")

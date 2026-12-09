@@ -787,6 +787,45 @@ section h2 + .sub { margin-left: auto; margin-right: auto; text-align: center; }
 .product-line { margin-top: 18px; }
 @media (max-width: 600px) { .hero { padding-top: 40px; } }
 
+/* ---------- nothing may push the page sideways (older phones don't know overflow: clip) ---------- */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+[data-car].car-on { overflow: hidden; touch-action: pan-y; }  /* sideways swipes are the carousel's, up and down the page's */
+.car-dots { position: relative; z-index: 3; margin-top: -36px; }
+.wide-only { display: inline; }
+
+/* ---------- phones: less text, one centred column, nothing wrapping awkwardly ---------- */
+@media (max-width: 900px) {
+  .wide-only { display: none; }
+  .except { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 0; }
+  .except b { display: inline; margin: 0 10px 0 0; }
+  .except span { display: inline; padding: 0; }
+  .except span + span::before { display: inline-block; margin: 0 9px; }
+}
+@media (max-width: 600px) {
+  section { padding-top: 76px; }
+  h2 { font-size: 1.7rem; }
+  .hero-line { font-size: 1.5rem; }
+  .product-line { display: inline-flex; max-width: 100%; padding: 8px 16px 8px 12px; border-radius: 999px; font-size: 14px; }
+  .product-line b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .product-sub { font-size: 14.5px; }
+  .prod-head { flex-direction: column; gap: 8px; text-align: center; }
+  .prod-head b { font-size: 1.02rem; }
+  .prod-sub { font-size: 1rem; }
+  .prod-facts { display: none; }
+  .rules { margin-top: 20px; }
+  .rules li { font-size: 1.2rem; line-height: 1.25; padding: 7px 0; }
+  .except { margin-top: 16px; font-size: 0.95rem; }
+  .star { padding: 24px 0 22px; }
+  .star blockquote { font-size: 1.85rem; }
+  .star figcaption { font-size: 14px; }
+  .steam-head { font-size: 1rem; }
+  .offer { padding: 40px 18px 30px; }
+  .offer-prod { flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .flow { margin-top: 26px; padding-top: 20px; gap: 6px; font-size: 14.5px; }
+  .note-pop { font-size: 13.5px; }
+}
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
