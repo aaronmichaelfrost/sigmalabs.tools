@@ -55,6 +55,7 @@ def og_image():
     with open(os.path.join(A, "index.html"), encoding="utf-8") as f:
         page = f.read()
     head = page.split("<h1>", 1)[1].split("</h1>", 1)[0].replace("&amp;", "&")
+    head = " ".join(w for w in head.split() if all(ord(ch) < 0x2000 for ch in w))
     img = Image.new("RGB", (W, H), "#fbfbf9")
     d = ImageDraw.Draw(img)
     bold = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 42)
@@ -98,10 +99,15 @@ def main():
         if name in OWN or name == "favicon.svg":
             continue
         wanted.add(name)
-        shutil.copy2(os.path.join(A, "img", name), os.path.join(HERE, "img", name))
+        src, dst = os.path.join(A, "img", name), os.path.join(HERE, "img", name)
+        if os.path.isdir(src):  # e.g. img/pay (the payment logos)
+            shutil.copytree(src, dst, dirs_exist_ok=True)
+        else:
+            shutil.copy2(src, dst)
     for name in os.listdir(os.path.join(HERE, "img")):  # images variant A dropped
         if name not in wanted and name not in OWN:
-            os.remove(os.path.join(HERE, "img", name))
+            path = os.path.join(HERE, "img", name)
+            shutil.rmtree(path) if os.path.isdir(path) else os.remove(path)
     og_image()
     with open(os.path.join(HERE, "CNAME"), "w") as f:
         f.write("sigmalabs.tools\n")

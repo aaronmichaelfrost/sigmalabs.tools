@@ -57,6 +57,16 @@ img { display: block; max-width: 100%; height: auto; }
 .buy-btn:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 12px 32px rgba(0, 0, 0, 0.45); }
 .bar .buy-btn.small { height: 34px; padding: 0 14px; font-size: 14px; border-radius: 8px; color: var(--btn-text); }
 
+/* payment methods under the Buy buttons: plain grey marks in a line */
+.pay { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 16px; }
+.pay.center { justify-content: center; margin-top: 20px; }
+.pay img { height: 20px; width: auto; }
+.pay img.wide { height: 36px; margin: -8px -5px; }
+.pay .apay { display: inline-flex; align-items: center; gap: 1px; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; color: #8b8b95; }
+.pay .apay img { height: 17px; margin-top: -3px; }
+.pay .txt { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; color: #8b8b95; }
+.pay .stripe { font-size: 16px; letter-spacing: -0.04em; }
+
 /* hero */
 .hero { position: relative; padding: 88px 0 0; overflow: hidden; }
 .hero::before {
