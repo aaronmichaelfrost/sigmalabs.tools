@@ -145,5 +145,8 @@ footer { margin-top: 64px; border-top: 1px solid var(--line); padding: 22px 0 40
 .main-list li { margin: 10px 0; }
 .note { margin: 14px 0 8px; color: var(--muted); }
 
+.qa { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.qa p { margin: 6px 0 0; color: var(--muted); }
+
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
