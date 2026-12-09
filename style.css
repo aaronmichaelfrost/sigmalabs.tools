@@ -1248,6 +1248,11 @@ main > section.more::before { top: 22px; height: 44px; }
 /* the Steam mark: a little smaller, higher and further right, a touch clearer; the line under the chart sits lower */
 .flood-steam { top: 38%; opacity: 0.09; }
 @media (min-width: 901px) { .hero-line { margin-top: 42px; } }  /* desktop only */
+/* "For" is back, small: Unity, Claude, ChatGPT under the button (inside the card on phones) */
+.hero .works { display: flex; justify-content: center; gap: 8px 20px; margin-top: 26px; }
+.hero .works .bi .ic { width: 20px; height: 20px; }
+@media (min-width: 901px) { .hero { padding-bottom: 92px; } }
+@media (max-width: 900px) { .hero .works { margin-top: 16px; gap: 8px 16px; } .hero .works .bi .ic { width: 18px; height: 18px; } .hero .works-label { font-size: 12px; } }
 
 
 .brand.logo { display: inline-flex; align-items: center; }
