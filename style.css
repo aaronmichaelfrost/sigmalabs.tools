@@ -1170,6 +1170,21 @@ main > section.more::before { top: 22px; height: 44px; }
 .star-pn { height: 196px; margin-top: -66px; }
 @media (max-width: 700px) { .star-pn { height: 112px; margin: 0; } }
 
+/* ---------- a calmer hero: one buy button, no logo rows, the product's name as plain text ---------- */
+.bar.cta-wait .buy-btn.small { transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+.bar.cta-wait:not(.cta) .buy-btn.small { opacity: 0; visibility: hidden; transform: translateY(-4px); pointer-events: none;
+                                         transition: opacity .2s ease, transform .2s ease, visibility 0s .2s; }
+.flood-steam { opacity: 0.065; }
+@media (min-width: 601px) {
+  .hero .product-line { margin-top: 26px; padding: 0; border-radius: 0; background: none; box-shadow: none;
+                        -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero .product-line::before, .hero .product-line::after { display: none; }
+  .hero .product-sub { margin-top: 8px; }
+  .hero .cta.stack { margin-top: 28px; gap: 12px; }
+  .hero .cta-meta .terms { color: var(--faint); font-size: 13.5px; }
+}
+@media (min-width: 901px) { .hero { padding-bottom: 136px; } }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
