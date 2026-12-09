@@ -60,12 +60,12 @@
   function draw() {
     W = fig.clientWidth;
     var narrow = W < 640;
-    H = Math.round(Math.max(260, Math.min(440, W * 0.27)));
+    H = Math.round(Math.max(200, Math.min(250, W * 0.165)));  // low and wide: the headline and the button share the first screen
     // the curve runs inside the page's column, with room on the right for the end label
     var col = Math.min(W, 1120);
     x0 = (W - col) / 2 + (narrow ? 16 : 28);   // the curve sits centred in the page's column, labels inside it
     x1 = (W + col) / 2 - (narrow ? 16 : 28);
-    var top = narrow ? 70 : 64, base = H - 40;
+    var top = narrow ? 48 : 44, base = H - 40;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("width", W);
     svg.setAttribute("height", H);

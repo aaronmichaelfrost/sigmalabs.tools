@@ -141,7 +141,6 @@ h1 {
 .flood-label a:hover { color: var(--text); }
 .flood-label .sep, .led-cap .sep { width: 1px; height: 14px; background: var(--line); margin: 0 4px; }
 /* wide screens: the chart's caption sits under the background's number instead (field.js); back above the chart without it */
-@media (min-width: 1000px) { .flood-label { display: none; } .led-off .flood-label { display: flex; } }
 .led-cap { position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; white-space: nowrap; }
 .led-cap[hidden] { display: none; }
 .led-cap a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); text-decoration: none; }
@@ -782,6 +781,11 @@ section h2 + .sub { margin-left: auto; margin-right: auto; text-align: center; }
             font-size: 14.5px; font-weight: 400; line-height: 1.55; letter-spacing: 0; color: var(--muted); text-align: left;
             opacity: 0; transform: translate(-50%, -6px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
 .note:hover .note-pop, .note:focus .note-pop { opacity: 1; transform: translate(-50%, 0); }
+
+/* the hero is compact: headline, chart, the line, the product and its button within the first screen on most laptops */
+.hero { padding-top: 54px; }
+.product-line { margin-top: 18px; }
+@media (max-width: 600px) { .hero { padding-top: 40px; } }
 
 
 .brand.logo { display: inline-flex; align-items: center; }
