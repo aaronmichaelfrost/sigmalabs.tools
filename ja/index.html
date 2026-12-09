@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Geist:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/style.css?v=2e2d88f9">
+<link rel="stylesheet" href="/style.css?v=3a4bca7a">
 </head>
 <body>
 <canvas class="field" aria-hidden="true"></canvas>
@@ -244,7 +244,11 @@
 
 <section class="reveal close">
   <div class="wrap offer-wrap">
-    <h2 class="close-h">さあ、おじさんをmogりましょう。</h2>
+    <figure class="unc-post">
+      <div class="unc-top"><svg class="unc-av" viewBox="30 4 180 180" aria-hidden="true"><g fill="#15151a"><path d="M8 260C8 196 52 176 92 166L92 136L148 136L148 166C188 176 232 196 232 260Z"/><path d="M70 82C70 42 92 24 120 24C148 24 170 42 170 82C170 120 150 148 120 148C90 148 70 120 70 82Z"/><path d="M62 64C64 34 92 14 122 14C152 14 174 30 178 54L200 61C203 68 198 72 191 72L66 72C61 72 60 68 62 64Z"/></g><rect x="54" y="78" width="132" height="25" rx="2" fill="#000"/></svg><div class="unc-who"><b>おじさん</b><span>@your_uncle</span></div></div>
+      <blockquote>フル AI 製のゲームのために LLC を設立しました！どの開発者も、優れたツールで私の粗製乱造をテラmogりませんように！</blockquote>
+      <p class="unc-launch">ローンチまで <b class="unc-count" data-fmt="{h}時間{m}分{s}秒">3:04:12</b></p>
+    </figure>
     <div class="offer-stage">
     <div class="mogs end" aria-hidden="true"><svg class="mog a" viewBox="0 0 240 260"><g fill="url(#mog-g)"><path d="M8 260C8 196 52 176 92 166L92 136L148 136L148 166C188 176 232 196 232 260Z"/><path d="M70 82C70 42 92 24 120 24C148 24 170 42 170 82C170 120 150 148 120 148C90 148 70 120 70 82Z"/><path d="M62 64C64 34 92 14 122 14C152 14 174 30 178 54L200 61C203 68 198 72 191 72L66 72C61 72 60 68 62 64Z"/></g><rect class="mog-bar" x="54" y="78" width="132" height="25" rx="2"/><g class="mog-tag"><text class="mog-tag-t" x="158" y="-30" transform="rotate(-7 158 -30)">おじ</text><path class="mog-arrow" pathLength="1" d="M168 -18C166 -8 156 0 140 8"/><path class="mog-arrow" pathLength="1" d="M152 -2L139 9L156 12"/></g></svg><svg class="mog b" viewBox="0 0 240 260"><g fill="url(#mog-g)"><path d="M22 260C22 206 60 186 96 176L98 146L142 146L144 176C180 186 218 206 218 260Z"/><path d="M74 178C82 150 158 150 166 178Z"/><path d="M76 90C76 54 94 36 120 36C146 36 164 54 164 90C164 124 146 150 120 150C94 150 76 124 76 90Z"/><path d="M70 78C62 42 94 18 124 24C136 14 152 20 154 30C174 36 178 62 170 80C162 62 148 54 128 56C108 52 86 60 70 78Z"/></g><rect class="mog-bar" x="58" y="84" width="124" height="23" rx="2"/><g class="mog-tag"><text class="mog-tag-t" x="74" y="-24" text-anchor="middle" transform="rotate(6 74 -24)">いとこ</text><path class="mog-arrow" pathLength="1" d="M78 -12C82 -2 92 8 106 14"/><path class="mog-arrow" pathLength="1" d="M92 14L107 15L100 1"/></g></svg></div>
     <div class="offer">
@@ -317,6 +321,25 @@
   });
 })();
 (function () {
+  // the uncle's post: his launch countdown really ticks. It starts when a visitor first sees the page, carries on across
+  // reloads, and starts over when it runs out (he always has another one coming).
+  var el = document.querySelector(".unc-count");
+  if (!el) return;
+  var fmt = el.getAttribute("data-fmt"), SPAN = (3 * 3600 + 4 * 60 + 12) * 1000, t0 = 0;
+  function save() { try { localStorage.setItem("unc_t0", String(t0)); } catch (e) {} }
+  try { t0 = +localStorage.getItem("unc_t0") || 0; } catch (e) {}
+  if (!t0 || Date.now() < t0 || Date.now() - t0 >= SPAN) { t0 = Date.now(); save(); }
+  function two(n) { return n < 10 ? "0" + n : String(n); }
+  function tick() {
+    var left = SPAN - (Date.now() - t0);
+    if (left <= 0) { t0 = Date.now(); save(); left = SPAN; }
+    var s = Math.floor(left / 1000);
+    el.textContent = fmt.replace("{h}", Math.floor(s / 3600)).replace("{m}", two(Math.floor(s % 3600 / 60))).replace("{s}", two(s % 60));
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+(function () {
   // the header stays with the reader: clear at the top, glass once the page moves, its lower edge filling as the page is read
   var bar = document.querySelector(".bar"), tick = 0;
   if (!bar) return;
@@ -332,8 +355,8 @@
   // one buy button on screen at a time: the header's waits until the hero's own has scrolled away
   var main = document.querySelector(".hero .buy-btn.big");
   if (main && "IntersectionObserver" in window) {
-    bar.classList.add("cta-wait");
-    new IntersectionObserver(function (es) { bar.classList.toggle("cta", !es[0].isIntersecting); }).observe(main);
+    bar.classList.add("buy-wait");
+    new IntersectionObserver(function (es) { bar.classList.toggle("buy-on", !es[0].isIntersecting); }).observe(main);
   }
 })();
 (function () {

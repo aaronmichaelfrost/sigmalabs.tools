@@ -1171,8 +1171,8 @@ main > section.more::before { top: 22px; height: 44px; }
 @media (max-width: 700px) { .star-pn { height: 112px; margin: 0; } }
 
 /* ---------- a calmer hero: one buy button, no logo rows, the product's name as plain text ---------- */
-.bar.cta-wait .buy-btn.small { transition: opacity .3s ease, transform .3s ease, visibility 0s; }
-.bar.cta-wait:not(.cta) .buy-btn.small { opacity: 0; visibility: hidden; transform: translateY(-4px); pointer-events: none;
+.bar.buy-wait .buy-btn.small { transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+.bar.buy-wait:not(.buy-on) .buy-btn.small { opacity: 0; visibility: hidden; transform: translateY(-4px); pointer-events: none;
                                          transition: opacity .2s ease, transform .2s ease, visibility 0s .2s; }
 .flood-steam { opacity: 0.065; }
 @media (min-width: 601px) {
@@ -1227,6 +1227,24 @@ main > section.more::before { top: 22px; height: 44px; }
   .fl-bug.d .fl-alive, .fl-bug:not(.d) .fl-dead { opacity: 0; }
 }
 @keyframes fl-alive { 0%, 49.1% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(0.14); opacity: 1; } 50.01%, 100% { transform: scaleY(0.14); opacity: 0; } }
+
+/* ---------- the close: a post from the uncle, his launch counting down, then the price ---------- */
+.unc-post { position: relative; max-width: 540px; margin: 0 auto 170px; padding: 20px 24px 20px; border-radius: 22px; text-align: left;
+      background: rgba(255, 255, 255, 0.035); -webkit-backdrop-filter: blur(14px) saturate(170%) brightness(1.1); backdrop-filter: blur(14px) saturate(170%) brightness(1.1);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3), inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+                  inset 8px 8px 22px -14px rgba(255, 255, 255, 0.22), inset -10px -12px 26px -16px rgba(255, 255, 255, 0.1); }
+.unc-top { display: flex; align-items: center; gap: 12px; }
+.unc-av { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #4b4b56; }
+.unc-who { display: flex; flex-direction: column; line-height: 1.25; }
+.unc-who b { font-weight: 650; letter-spacing: -0.01em; }
+.unc-who span { color: var(--faint); font-size: 14px; }
+.unc-post blockquote { margin: 14px 0 0; font-size: 1.25rem; line-height: 1.42; letter-spacing: -0.012em; color: var(--text); }
+.unc-launch { margin: 12px 0 0; font-size: 1.25rem; line-height: 1.42; color: var(--muted); }
+.unc-count { color: #ff3b2f; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 900px) {
+  .unc-post { margin-bottom: 110px; padding: 18px 18px 18px; }
+  .unc-post blockquote, .unc-launch { font-size: 1.08rem; }
+}
 
 
 .brand.logo { display: inline-flex; align-items: center; }
