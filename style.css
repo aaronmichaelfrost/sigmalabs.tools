@@ -736,6 +736,17 @@ section h2 + .sub { margin-left: auto; margin-right: auto; text-align: center; }
   .mogs.end .mog.a { left: 3%; } .mogs.end .mog.b { right: 3%; }
 }
 
+/* a word with a note: dotted underline; the note opens in glass under its line on hover, focus or tap */
+.rules li { position: relative; }
+.note { border-bottom: 2px dotted var(--faint); cursor: help; outline: none; }
+.note:hover, .note:focus { border-bottom-color: var(--text); color: var(--text); }
+.note-pop { position: absolute; left: 50%; top: calc(100% + 6px); z-index: 6; width: min(460px, 100%); padding: 14px 18px; border-radius: 16px;
+            background: #16161a; border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            font-size: 14.5px; font-weight: 400; line-height: 1.55; letter-spacing: 0; color: var(--muted); text-align: left;
+            opacity: 0; transform: translate(-50%, -6px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+.note:hover .note-pop, .note:focus .note-pop { opacity: 1; transform: translate(-50%, 0); }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
