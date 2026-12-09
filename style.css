@@ -1154,6 +1154,22 @@ main > section.more::before { top: 22px; height: 44px; }
   .more + .close::before { top: 28px; }
 }
 
+/* ---------- the streamer's own peanut beside his quote: he rises from behind the block's lower line ---------- */
+.star { position: relative; display: grid; grid-template-columns: auto minmax(0, auto); justify-content: center; column-gap: 30px; }
+.star blockquote { grid-column: 2; grid-row: 1; }
+.star figcaption { grid-column: 2; grid-row: 2; }
+.star-pn { grid-column: 1; grid-row: 1 / span 2; align-self: end; display: block; height: 208px; margin: -78px 0 -30px; overflow: hidden; pointer-events: none; }
+.star-pn img { display: block; height: 100%; width: auto; }
+.rv .reveal .star-pn img { transform: translateY(103%); transition: transform .95s cubic-bezier(.2, .9, .25, 1.12) .55s; }
+.rv .reveal.in .star-pn img { transform: none; }
+@media (max-width: 700px) {
+  /* phones: he sits on the block's upper line, over the quote */
+  .star { display: block; margin-top: 140px; }
+  .star-pn { position: absolute; left: 50%; bottom: 100%; height: 112px; margin: 0; transform: translateX(-50%); }
+}
+.star-pn { height: 196px; margin-top: -66px; }
+@media (max-width: 700px) { .star-pn { height: 112px; margin: 0; } }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
