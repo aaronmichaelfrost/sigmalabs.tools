@@ -115,6 +115,11 @@
     });
 
     // the curve, labelled where it starts and where it ends
+    // the axis ends on the latest month, named under the spike
+    el("line", { x1: pts[last][0], x2: pts[last][0], y1: base + 6, y2: base + 12, class: "fl-tick" });
+    var nowLabel = fmtMonth.format(date(D[last][0]));
+    if (narrow) { try { nowLabel = new Intl.DateTimeFormat(LANG, { month: "short", timeZone: "UTC" }).format(date(D[last][0])); } catch (e) {} }  // "2026" is right beside it
+    text({ x: pts[last][0], y: base + 26, class: "fl-year now", "text-anchor": "end" }, nowLabel);
     // the numbers alone: the caption says what they count, the years say when; the tooltip has the rest
     var unit = function (t) { var u = el("tspan", { class: "fl-unit", dx: 2 }, t); u.textContent = T.mo; };  // per month
     unit(text({ x: pts[0][0], y: pts[0][1] - 16, class: "fl-num-s" }, num(D[0][1])));

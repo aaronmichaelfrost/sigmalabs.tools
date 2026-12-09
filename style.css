@@ -822,6 +822,9 @@ html { overflow-x: hidden; }
   .note-pop { font-size: 13.5px; }
 }
 
+/* the axis's last label: the month of the spike */
+.fl-year.now { fill: #ff6b5b; font-weight: 600; }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
