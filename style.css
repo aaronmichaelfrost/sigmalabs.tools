@@ -69,6 +69,7 @@ h1 {
 }
 .lead { position: relative; margin: 22px 0 0; max-width: var(--measure); font-size: 1.2rem; line-height: 1.55; color: var(--muted); }
 .lead a { color: var(--text); }
+.what { position: relative; margin: 18px 0 0; max-width: var(--measure); font-size: 1.2rem; line-height: 1.55; color: var(--text); }
 .cta { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 34px; }
 .cta .terms { font-size: 15px; color: var(--faint); }
 
@@ -109,8 +110,23 @@ h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; font-weight: 600; }
 .card p { margin: 8px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; }
 .runs { margin: 22px 0 0; color: var(--faint); font-size: 15px; }
 
+
+/* what you get */
+.get { margin: 36px 0 0; padding: 0; list-style: none; counter-reset: get; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--line); }
+.get li { counter-increment: get; position: relative; padding: 22px 0 22px 44px; border-bottom: 1px solid var(--line); }
+.get li::before { content: counter(get); position: absolute; left: 0; top: 22px; width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--line); display: grid; place-items: center; font-size: 13px; color: var(--muted); }
+.get p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
+
+/* need / get */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.plain { margin: 22px 0 0; padding-left: 1.2em; color: var(--muted); font-size: 1.05rem; }
+.plain li { margin: 8px 0; }
+.plain li::marker { color: var(--faint); }
+
 /* features: the words, then the screenshot at full width so it can be read */
 .feature { padding-top: 96px; }
+.wrap > .feature:first-child { padding-top: 0; }
 .feature .text { max-width: var(--measure); margin-bottom: 28px; }
 .feature .text h3 { font-size: 1.7rem; letter-spacing: -0.025em; }
 .feature .text p { margin: 10px 0 0; color: var(--muted); font-size: 1.1rem; }
@@ -169,6 +185,7 @@ footer { margin-top: 120px; border-top: 1px solid var(--line-soft); padding: 26p
   .why { grid-template-columns: 1fr; gap: 28px; }
   .grid6 { grid-template-columns: 1fr 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
+  .get, .two { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
@@ -178,7 +195,7 @@ footer { margin-top: 120px; border-top: 1px solid var(--line-soft); padding: 26p
   section { padding-top: 88px; }
   .feature { padding-top: 72px; }
   .feature .text { margin-bottom: 20px; }
-  .grid6, .tools { grid-template-columns: 1fr; }
+  .grid6, .tools, .get, .two { grid-template-columns: 1fr; }
   .bar nav .li { display: none; }
   .li-card { display: none; }
 }
