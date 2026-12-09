@@ -65,8 +65,8 @@
     H = Math.round(Math.max(260, Math.min(440, W * 0.27)));
     // the curve runs inside the page's column, with room on the right for the end label
     var col = Math.min(W, 1120);
-    x0 = (W - col) / 2 + (narrow ? 16 : 24);
-    x1 = (W + col) / 2 - (narrow ? 86 : 150);
+    x0 = (W - col) / 2 + (narrow ? 16 : 28);   // the curve sits centred in the page's column, labels inside it
+    x1 = (W + col) / 2 - (narrow ? 16 : 28);
     var top = narrow ? 70 : 64, base = H - 40;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("width", W);
@@ -119,10 +119,10 @@
     // the curve, labelled where it starts and where it ends
     text({ x: pts[0][0], y: pts[0][1] + 30, class: "fl-num-s" }, num(D[0][1]));
     text({ x: pts[0][0], y: pts[0][1] + 48, class: "fl-cap" }, T.perMonth);
-    var ex = pts[last][0] + 26;
-    text({ x: ex, y: pts[last][1] + 18, class: "fl-num" }, num(D[last][1]));
-    text({ x: ex, y: pts[last][1] + 40, class: "fl-cap hot" }, T.released);
-    text({ x: ex, y: pts[last][1] + 58, class: "fl-cap" }, fmtMonth.format(date(D[last][0])));
+    var ex = pts[last][0] - 22;  // to the left of the spike, where the curve is still low
+    text({ x: ex, y: pts[last][1] + 10, class: "fl-num", "text-anchor": "end" }, num(D[last][1]));
+    text({ x: ex, y: pts[last][1] + 32, class: "fl-cap hot", "text-anchor": "end" }, T.released);
+    text({ x: ex, y: pts[last][1] + 50, class: "fl-cap", "text-anchor": "end" }, fmtMonth.format(date(D[last][0])));
 
     // our launch
     var lx = x(launchI);

@@ -21,7 +21,7 @@ CHECKOUT_B = "https://buy.polar.sh/polar_cl_pYZRFrND7sh9ihQdL5jMnImenIJ2M4Eci3k9
 LOGO = '<a class="brand logo" href="/"><img src="/img/logo-light.png" width="84" height="32" alt="Sigma Labs"></a>'  # the page is dark
 ICONS = '<link rel="icon" href="/img/favicon.png" type="image/png">\n<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">'
 OWN_IMG = {"favicon.png", "apple-touch-icon.png", "logo-dark.png", "logo-light.png", "og-tools.png"}  # variant B's own images
-SKIP_TOP = {".git", "CNAME", "build.py", "src", "i18n", "__pycache__", ".gitignore"}  # A's sources, not part of the site
+SKIP_TOP = {".git", "CNAME", "build.py", "src", "i18n", "__pycache__", ".gitignore", "pricing.json", "_fieldtest.html"}  # A's sources, not part of the site
 KEEP_TOP = {".git", "CNAME", "make.py", ".gitignore", "img"}  # B's own files (img is merged below)
 CSS_EXTRA = "\n\n.brand.logo { display: inline-flex; align-items: center; }\n.brand.logo img { display: block; height: 32px; width: auto; }\n"
 
