@@ -483,7 +483,7 @@ h1, h2, .hero-sub, .hero-line, .product-line { text-wrap: balance; }
 .orb-shine { fill: rgba(255, 255, 255, 0.12); }
 .orb-liquid { fill: #22e07a; opacity: 0.85; }
 .orb-wave { animation: orb-slide 3.4s linear infinite; }
-@keyframes orb-slide { from { transform: translateX(0); } to { transform: translateX(120px); } }
+@keyframes orb-slide { from { transform: translateX(0); } to { transform: translateX(80px); } }
 .bug-fixed { fill: #22e07a; opacity: 0.8; }
 .bug-fixed.tw { animation: bug-tw 4s ease-in-out infinite; animation-delay: var(--k); }
 @keyframes bug-tw { 0%, 100% { opacity: 0.8; } 50% { opacity: 0.25; } }
