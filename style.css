@@ -1254,6 +1254,125 @@ main > section.more::before { top: 22px; height: 44px; }
 @media (min-width: 901px) { .hero { padding-bottom: 92px; } }
 @media (max-width: 900px) { .hero .works { margin-top: 16px; gap: 8px 16px; } .hero .works .bi .ic { width: 18px; height: 18px; } .hero .works-label { font-size: 12px; } }
 
+/* ================= scenes: small endless animations, one per card, each showing what its tool does (src/make_scenes.py) ================= */
+.demo-pic.an-pic { display: flex; align-items: center; justify-content: center; padding: 16px 20px; box-sizing: border-box; }
+.demo-pic.an-pic > svg.an { display: block; width: 100%; height: 100%; max-width: 560px; }
+svg.an { overflow: hidden; }
+.an .l { fill: none; stroke: rgba(244, 244, 245, 0.86); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.an .bf { fill: #0b0b0e; }
+.an .d { fill: none; stroke: rgba(255, 255, 255, 0.26); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.an .d2 { fill: rgba(255, 255, 255, 0.11); }
+.an .g { fill: rgba(255, 255, 255, 0.2); }
+.an .g2 { fill: rgba(255, 255, 255, 0.34); }
+.an .f { fill: #f4f4f5; }
+.an .a { fill: #d97757; }
+.an .as { fill: none; stroke: #d97757; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.an .kk { fill: none; stroke: #0b0b0e; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.an .vf { fill: var(--fill, #f4f4f5); transition: fill .6s ease; }
+.an .bk { fill: #0b0b0e; }
+.an .cb { fill: rgba(255, 255, 255, 0.07); stroke: rgba(255, 255, 255, 0.3); stroke-width: 1; }
+.an .t { font: 600 8px Geist, system-ui, sans-serif; fill: rgba(244, 244, 245, 0.82); letter-spacing: 0.02em; }
+.an .tq { font: 700 9.5px Geist, system-ui, sans-serif; fill: #0b0b0e; }
+.an .tv { font-size: 9.5px; fill: #f4f4f5; }
+.an .m { font: 500 8.5px ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; fill: rgba(244, 244, 245, 0.88); }
+.an .m.acc { fill: #d97757; }
+.an .pad { fill: none; stroke: rgba(244, 244, 245, 0.86); stroke-width: 0.62; stroke-linecap: round; stroke-linejoin: round; }
+.an .pad.dot { stroke-width: 1.1; }
+/* rules: the agent ticks through CLAUDE.md, then goes to work in Unity */
+.an-ru-c { opacity: 0; transform-box: fill-box; transform-origin: center; animation: an-ru-c 6s infinite; animation-delay: calc(var(--i) * 0.42s); }
+@keyframes an-ru-c { 0% { opacity: 0; transform: scale(0.3); } 5% { opacity: 1; transform: scale(1.2); } 8%, 78% { opacity: 1; transform: scale(1); } 86%, 100% { opacity: 0; transform: scale(1); } }
+.an-ru-bot { transform: translate(124px, 60px); animation: an-ru-bot 6s ease-in-out infinite; }
+@keyframes an-ru-bot { 0%, 40% { transform: translate(124px, 60px); } 56%, 84% { transform: translate(164px, 60px); } 100% { transform: translate(124px, 60px); } }
+.an-ru-ring { opacity: 0; transform-box: fill-box; transform-origin: center; animation: an-ru-ring 6s ease-out infinite; }
+@keyframes an-ru-ring { 0%, 56% { opacity: 0; transform: scale(0.7); } 61% { opacity: 0.9; } 80%, 100% { opacity: 0; transform: scale(1.5); } }
+.an-ru-u { transform-box: fill-box; transform-origin: center; animation: an-ru-u 6s ease-in-out infinite; }
+@keyframes an-ru-u { 0%, 56%, 74%, 100% { transform: scale(1); } 63% { transform: scale(1.14); } }
+/* to-do: each agent's question lands in the one list; a tap answers it */
+.an-td-q { transform: translate(126px, var(--ry)); animation: an-td-q 7s ease-in-out infinite; animation-delay: calc(var(--i) * 0.55s); }
+@keyframes an-td-q { 0% { opacity: 0; transform: translate(46px, var(--by)); } 4% { opacity: 1; transform: translate(46px, var(--by)); }
+                     16%, 52% { opacity: 1; transform: translate(126px, var(--ry)); } 55%, 100% { opacity: 0; transform: translate(126px, var(--ry)); } }
+.an-td-k { opacity: 0; transform-box: fill-box; transform-origin: center; animation: an-td-k 7s infinite; animation-delay: calc(var(--i) * 0.55s); }
+@keyframes an-td-k { 0%, 53% { opacity: 0; transform: scale(0.5); } 57% { opacity: 1; transform: scale(1.15); } 60%, 88% { opacity: 1; transform: scale(1); } 94%, 100% { opacity: 0; transform: scale(1); } }
+.an-td-t { opacity: 0; transform-box: fill-box; transform-origin: center; animation: an-td-t 7s ease-out infinite; animation-delay: calc(var(--i) * 0.55s); }
+@keyframes an-td-t { 0%, 48% { opacity: 0; transform: scale(0.5); } 52% { opacity: 0.9; transform: scale(0.8); } 61%, 100% { opacity: 0; transform: scale(1.5); } }
+/* review: a circle drawn on the screenshot, Looks good, and back it goes */
+.an-rv-shot { animation: an-rv-shot 6s ease-in-out infinite; }
+@keyframes an-rv-shot { 0% { opacity: 0; transform: translateX(46px); } 9%, 82% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateX(-46px); } }
+.an-rv-pen { stroke-dasharray: 1; stroke-dashoffset: 0; animation: an-rv-pen 6s ease-in-out infinite; }
+@keyframes an-rv-pen { 0%, 16% { stroke-dashoffset: 1; } 36%, 100% { stroke-dashoffset: 0; } }
+.an-rv-ok { opacity: 0; animation: an-rv-ok 6s infinite; }
+@keyframes an-rv-ok { 0%, 54% { opacity: 0; } 58%, 84% { opacity: 1; } 92%, 100% { opacity: 0; } }
+.an-rv-btn { transform-box: fill-box; transform-origin: center; animation: an-rv-btn 6s infinite; }
+@keyframes an-rv-btn { 0%, 53%, 61%, 100% { transform: scale(1); } 56% { transform: scale(0.9); } }
+/* dashboard: the same live rows on the monitor and on the phone */
+.an-db-w { opacity: 0; animation: an-db-w 8s infinite; animation-delay: calc(var(--i) * -2s); }
+@keyframes an-db-w { 0%, 30% { opacity: 0; } 34%, 66% { opacity: 1; } 70%, 100% { opacity: 0; } }
+.an-db-k { opacity: 0; transform-box: fill-box; transform-origin: center; animation: an-db-k 8s infinite; animation-delay: calc(var(--i) * -2s); }
+@keyframes an-db-k { 0%, 66% { opacity: 0; transform: scale(0.5); } 71% { opacity: 1; transform: scale(1.2); } 74%, 94% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+/* store page kit: one file lights 16 languages */
+.an-st-dot { animation: an-st-dot 1s linear infinite; }
+@keyframes an-st-dot { from { transform: translateX(0); opacity: 1; } 80% { opacity: 1; } to { transform: translateX(24px); opacity: 0; } }
+.an-st-c { opacity: 0.22; animation: an-st-c 6s infinite; animation-delay: calc(var(--i) * 0.14s); }
+@keyframes an-st-c { 0% { opacity: 0.22; } 5%, 80% { opacity: 1; } 90%, 100% { opacity: 0.22; } }
+/* camera: it dollies round the subject, recording (the move itself is in the drawing) */
+.an-cm-rec { fill: #ff3b2f; animation: an-cm-rec 1.2s steps(2, jump-none) infinite; }
+@keyframes an-cm-rec { from { opacity: 1; } to { opacity: 0.15; } }
+/* blog: one typed line becomes a post */
+.an-bl-type { transform-origin: 41px 0; animation: an-bl-type 6s steps(26, end) infinite; }
+@keyframes an-bl-type { 0% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+.an-bl-card { animation: an-bl-card 6s ease-out infinite; }
+@keyframes an-bl-card { 0%, 42% { opacity: 0; transform: translateY(16px); } 52%, 90% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+/* sync: a change on one machine reaches the others, then the other way */
+.an-sy-fa, .an-sy-fb, .an-sy-fc { opacity: 0; }
+.an-sy-fa { animation: an-sy-fa 5s infinite; } .an-sy-fb { animation: an-sy-fb 5s infinite; } .an-sy-fc { animation: an-sy-fc 5s infinite; }
+@keyframes an-sy-fa { 0% { opacity: 0; } 3%, 12% { opacity: 0.85; } 18%, 80% { opacity: 0; } 84%, 92% { opacity: 0.85; } 98%, 100% { opacity: 0; } }
+@keyframes an-sy-fb { 0%, 32% { opacity: 0; } 36%, 58% { opacity: 0.85; } 64%, 100% { opacity: 0; } }
+@keyframes an-sy-fc { 0%, 32% { opacity: 0; } 36%, 44% { opacity: 0.85; } 50%, 80% { opacity: 0; } 84%, 92% { opacity: 0.85; } 98%, 100% { opacity: 0; } }
+.an-sy-p1, .an-sy-p2, .an-sy-p3, .an-sy-p4 { opacity: 0; }
+.an-sy-p1 { animation: an-sy-p1 5s linear infinite; } .an-sy-p2 { animation: an-sy-p2 5s linear infinite; }
+.an-sy-p3 { animation: an-sy-p3 5s linear infinite; } .an-sy-p4 { animation: an-sy-p4 5s linear infinite; }
+@keyframes an-sy-p1 { 0%, 7% { opacity: 0; transform: translate(62px, 64px); } 9% { opacity: 1; } 33% { opacity: 1; transform: translate(104px, 40px); } 35%, 100% { opacity: 0; transform: translate(104px, 40px); } }
+@keyframes an-sy-p2 { 0%, 7% { opacity: 0; transform: translate(68px, 84px); } 9% { opacity: 1; } 33% { opacity: 1; transform: translate(172px, 84px); } 35%, 100% { opacity: 0; transform: translate(172px, 84px); } }
+@keyframes an-sy-p3 { 0%, 55% { opacity: 0; transform: translate(104px, 40px); } 57% { opacity: 1; } 81% { opacity: 1; transform: translate(62px, 64px); } 83%, 100% { opacity: 0; transform: translate(62px, 64px); } }
+@keyframes an-sy-p4 { 0%, 55% { opacity: 0; transform: translate(136px, 40px); } 57% { opacity: 1; } 81% { opacity: 1; transform: translate(178px, 64px); } 83%, 100% { opacity: 0; transform: translate(178px, 64px); } }
+/* lessons: what worked and what didn't, fed to the agent one note at a time */
+.an-ls-n { opacity: 0; animation: an-ls-n 6.4s ease-in infinite; animation-delay: calc(var(--i) * 0.9s); }
+@keyframes an-ls-n { 0% { opacity: 0; transform: translate(74px, 60px) scale(1); } 3% { opacity: 1; transform: translate(74px, 60px) scale(1); }
+                     15% { opacity: 1; transform: translate(148px, 62px) scale(0.7); } 18%, 100% { opacity: 0; transform: translate(158px, 62px) scale(0.5); } }
+.an-ls-p { opacity: 0; animation: an-ls-p 6.4s infinite; animation-delay: calc(var(--i) * 0.9s); }
+@keyframes an-ls-p { 0%, 15% { opacity: 0; } 18%, 100% { opacity: 1; } }
+/* next: updates drop into the box and the version ticks up */
+.an-nx-c { opacity: 0; animation: an-nx-c 6s ease-in infinite; animation-delay: calc(var(--i) * 2s); }
+@keyframes an-nx-c { 0% { opacity: 0; transform: translate(120px, -12px); } 2% { opacity: 1; transform: translate(120px, -12px); }
+                     13% { opacity: 1; transform: translate(120px, 72px); } 15%, 100% { opacity: 0; transform: translate(120px, 78px); } }
+.an-nx-box { animation: an-nx-box 2s ease-out infinite; }
+@keyframes an-nx-box { 0%, 38%, 54%, 100% { transform: none; } 43% { transform: translateY(3px); } }
+.an-nx-v { opacity: 0; animation: an-nx-v 6s infinite; animation-delay: calc(var(--i) * 2s); }
+@keyframes an-nx-v { 0%, 13% { opacity: 0; } 15%, 46% { opacity: 1; } 48%, 100% { opacity: 0; } }
+/* games: 30 days tick by as two games fill to over 70% */
+.an-gm-run { transform-origin: 28px 0; animation: an-gm-run 7s steps(30, end) infinite; }
+@keyframes an-gm-run { 0% { transform: scaleX(0); } 70%, 100% { transform: scaleX(1); } }
+.an-gm-liq { transform: translateY(var(--lv)); animation: an-gm-liq 7s cubic-bezier(.3, .6, .4, 1) infinite; }
+@keyframes an-gm-liq { 0% { transform: translateY(15px); opacity: 0.92; } 70%, 93% { transform: translateY(var(--lv)); opacity: 0.92; } 99%, 100% { transform: translateY(var(--lv)); opacity: 0; } }
+/* sounds: found in the pile, placed into the game */
+.an-sn-f { transform: translate(var(--tx), var(--ty)); animation: an-sn-f 9s cubic-bezier(.3, .7, .3, 1) infinite; animation-delay: calc(var(--i) * 1.2s); }
+@keyframes an-sn-f { 0% { opacity: 0; transform: translate(58px, 60px) scale(0.6); } 3% { opacity: 1; transform: translate(58px, 60px) scale(0.6); }
+                     11%, 90% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); } 96%, 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1); } }
+.an-sn-lens { transform: translate(52px, 54px); animation: an-sn-lens 3.6s ease-in-out infinite; }
+@keyframes an-sn-lens { 0%, 100% { transform: translate(44px, 48px); } 25% { transform: translate(70px, 42px); } 50% { transform: translate(72px, 70px); } 75% { transform: translate(44px, 74px); } }
+@media (prefers-reduced-motion: reduce) { svg.an * { animation: none !important; } }
+/* a result badge under a card's line (the picture cards) */
+.pt .pv-proof { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; padding: 5px 12px 5px 9px; border-radius: 999px; font-size: 13.5px; line-height: 1.3;
+                font-weight: 600; color: var(--text); background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+/* next: a slower drop down the chute, so each update is seen landing */
+@keyframes an-nx-c { 0% { opacity: 0; transform: translate(120px, -12px); } 2% { opacity: 1; transform: translate(120px, -12px); }
+                     21% { opacity: 1; transform: translate(120px, 72px); } 23%, 100% { opacity: 0; transform: translate(120px, 78px); } }
+@keyframes an-nx-box { 0%, 62%, 76%, 100% { transform: none; } 66% { transform: translateY(3px); } }
+@keyframes an-nx-v { 0%, 21% { opacity: 0; } 23%, 54% { opacity: 1; } 56%, 100% { opacity: 0; } }
+/* "What you get" is a small tag over the rows now; the section's title sells the point */
+.pk-label { margin: 0 0 8px; padding: 0 14px; color: var(--faint); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; text-align: left; }
+@media (max-width: 900px) { .pk-label { margin: 14px 0 6px; } }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
