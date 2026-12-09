@@ -731,12 +731,8 @@ section h2 + .sub { margin-left: auto; margin-right: auto; text-align: center; }
 .mogs.end .mog.a { left: 7%; }
 .mogs.end .mog.b { right: 7%; }
 .offer { z-index: 1; }
-/* the word the two are about: a white marker sweeps over it just before they come up */
-.hl { position: relative; display: inline-block; isolation: isolate; padding: 0 .08em; margin: 0 -.08em; transition: color .22s ease .12s; }
-.hl::before { content: ""; position: absolute; inset: .1em 0 -.02em; z-index: -1; border-radius: .16em; background: #f4f4f5;
-              transform: scaleX(0); transform-origin: left center; transition: transform .38s cubic-bezier(.2, .7, .2, 1); }
-.hl.on { color: #0b0b0d; }
-.hl.on::before { transform: scaleX(1); }
+/* the word the two are about is plain text: no marker (the script still waits on it before they come up) */
+.hl { color: inherit; }
 @media (max-width: 1400px) {
   .mog.a { left: -70px; } .mog.b { right: -70px; }
   .hero > .mogs .mog { --o: 0.6; }
