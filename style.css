@@ -1184,6 +1184,11 @@ main > section.more::before { top: 22px; height: 44px; }
   .hero .cta-meta .terms { color: var(--faint); font-size: 13.5px; }
 }
 @media (min-width: 901px) { .hero { padding-bottom: 136px; } }
+/* who we are: one sentence, its three claims standing out */
+.who-p { max-width: 720px; line-height: 1.6; }
+.who-p b { color: var(--text); font-weight: 600; }
+.who-p a { color: var(--text); font-weight: 600; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
+.who-p a:hover { text-decoration-color: var(--text); }
 
 
 .brand.logo { display: inline-flex; align-items: center; }
