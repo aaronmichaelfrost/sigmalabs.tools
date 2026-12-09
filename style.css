@@ -317,7 +317,8 @@ h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; font-weight: 600; }
 
 /* tools philosophy: four lines, big; what stays yours on one line under them */
 .rules { margin: 28px 0 0; padding: 0; list-style: none; }
-.rules li { padding: 8px 0; font-size: clamp(1.45rem, 3.2vw, 2.3rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; }
+.rules li { padding: 8px 0; font-size: clamp(1.45rem, 3.2vw, 2.3rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.15; color: var(--muted); }
+.rules li b { font-weight: 650; color: var(--text); }  /* only the key part of each line stands out */
 .except { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; margin: 24px 0 0; color: var(--muted); font-size: 1.05rem; }
 .except b { color: var(--good); font-weight: 600; margin-right: 14px; }
 .except span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--faint);
@@ -516,6 +517,30 @@ h1, h2, .hero-sub, .hero-line, .product-line { text-wrap: balance; }
 .review.ci .rv-top { align-self: stretch; }
 .quote.ci blockquote { flex: none; }
 .notfor.car-on > li, .reasons.car-on > li { gap: 12px; }
+
+/* carousel cards are liquid glass: nearly clear, the scene behind bent a little (Chrome and Edge: the #lg filter on the page)
+   and frosted, a bright rim lit from the top left, and a soft highlight that follows the pointer (--lx, --ly from the page) */
+[data-car].car-on > .ci {
+  background: rgba(255, 255, 255, 0.035);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.12);
+  backdrop-filter: url(#lg) blur(10px) saturate(180%) brightness(1.12);
+  border: 0; border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.32), inset 0 -1px 1px rgba(255, 255, 255, 0.07),
+              inset 8px 8px 22px -14px rgba(255, 255, 255, 0.28), inset -10px -12px 26px -16px rgba(255, 255, 255, 0.14);
+}
+[data-car].car-on > .ci::before {  /* the rim: bright at the top left, fading round the edge, catching light again bottom right */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1) 32%, rgba(255, 255, 255, 0.03) 62%, rgba(255, 255, 255, 0.32));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+[data-car].car-on > .ci::after {  /* the highlight, where the light (the pointer) is */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(90% 70% at var(--lx, 22%) var(--ly, 0%), rgba(255, 255, 255, 0.13), transparent 60%);
+  transition: background-position .2s ease;
+}
+[data-car].car-on > .ci > * { position: relative; z-index: 1; }
+[data-car].car-on > .ci .rv-top { border-bottom-color: rgba(255, 255, 255, 0.08); }
 
 
 .brand.logo { display: inline-flex; align-items: center; }
