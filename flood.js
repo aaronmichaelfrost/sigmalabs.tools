@@ -1,6 +1,6 @@
 // The hero chart: new games on Steam each month (SteamDB), full width under the headline, labelled on the curve,
-// with a crosshair that follows the mouse. After the latest month a dotted line carries on to Dec 2027 at the 2025-2026
-// growth rate (an exponential fit to those 23 months: +3.8% a month), starting from the latest month. field.js counts on
+// with a crosshair that follows the mouse. After the latest month a dotted line carries on to Dec 2027 at the last year's
+// pace (Nov 2025 2,150 -> Nov 2026 5,584 = 2.6x a year = +8.3% a month), starting from the latest month. field.js counts on
 // the same projection, so keep G and the latest month in step with it.
 (function () {
   var D = [["2024-01",1236],["2024-02",1465],["2024-03",1416],["2024-04",1377],["2024-05",1577],["2024-06",1441],
@@ -9,8 +9,7 @@
     ["2025-07",1856],["2025-08",1784],["2025-09",1626],["2025-10",2032],["2025-11",2150],["2025-12",1772],
     ["2026-01",1608],["2026-02",1750],["2026-03",2409],["2026-04",2219],["2026-05",1914],["2026-06",2094],
     ["2026-07",2616],["2026-08",2788],["2026-09",2917],["2026-10",3867],["2026-11",5584]];
-  var LAUNCH = "2026-10";  // our first game came out October 1
-  var G = 1.038, PROJ = 13;  // projected months: Dec 2026 .. Dec 2027
+  var G = Math.pow(5584 / 2150, 1 / 12), PROJ = 13;  // projected months: Dec 2026 .. Dec 2027
   var P = [], lastV = D[D.length - 1][1];
   for (var k = 1; k <= PROJ; k++) {
     var mm = 10 + k;  // Nov 2026 is month 10 of 2026, counting from 0
@@ -24,8 +23,6 @@
   var T = {
     perMonth: fig.getAttribute("data-per-month") || "new games a month",
     released: fig.getAttribute("data-released") || "new games",
-    launch: fig.getAttribute("data-launch") || "Our first game launches",
-    launchShort: fig.getAttribute("data-launch-short") || "Our launch",
     projected: fig.getAttribute("data-projected") || "projected"
   };
   var svg = fig.querySelector("svg.chart"), tip = fig.querySelector(".flood-tip");
@@ -40,8 +37,7 @@
   }
   var num = function (n) { return n.toLocaleString(LANG); };
   var date = function (ym) { return new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5) - 1, 1)); };
-  var W, H, pts = [], cross, dot, drawn = false, last = D.length - 1, end = ALL.length - 1, launchI = 0, x0, x1;
-  D.forEach(function (d, i) { if (d[0] === LAUNCH) launchI = i; });
+  var W, H, pts = [], cross, dot, drawn = false, last = D.length - 1, end = ALL.length - 1, x0, x1;
 
   function el(name, attrs, parent) {
     var e = document.createElementNS(NS, name);
@@ -142,10 +138,6 @@
     var ex = pts[last][0] + 22;  // right of the spike, under the projection's dotted line (the count's dots sit to its left)
     text({ x: ex, y: pts[last][1] + 40, class: "fl-num" }, num(D[last][1]));
 
-    // our launch
-    var lx = x(launchI);
-    el("line", { x1: lx, x2: lx, y1: pts[launchI][1] + 10, y2: base, class: "fl-launch" });
-    text({ x: lx - 8, y: base - 8, class: "fl-launch-label", "text-anchor": "end" }, narrow ? T.launchShort : T.launch);
 
     el("circle", { cx: pts[last][0], cy: pts[last][1], r: 12, class: "fl-pulse" });
     el("circle", { cx: pts[last][0], cy: pts[last][1], r: 5, class: "fl-end" });
@@ -180,7 +172,7 @@
     var b = document.createElement("b"); b.textContent = (ahead ? "~" : "") + num(d[1]); tip.appendChild(b);
     tip.appendChild(document.createTextNode(T.released));
     var s = document.createElement("span"); s.textContent = fmtMonth.format(date(d[0])); tip.appendChild(s);
-    if (i === launchI || ahead) { var e = document.createElement("em"); e.textContent = ahead ? T.projected : T.launch; tip.appendChild(e); }
+    if (ahead) { var e = document.createElement("em"); e.textContent = T.projected; tip.appendChild(e); }
     tip.classList.toggle("ahead", ahead);
     tip.style.left = (p[0] / W * 100) + "%";
     tip.style.top = (p[1] / H * 100) + "%";
