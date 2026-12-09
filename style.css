@@ -1115,6 +1115,10 @@ main > section.fold + section.fold::before { display: none; }
 .flood-steam { position: absolute; z-index: 0; left: var(--mark-x, 18%); top: 50%; width: var(--mark, 380px); height: var(--mark, 380px);
                transform: translate(-50%, -50%); opacity: 0.085; pointer-events: none; }
 .flood svg.chart, .flood-label { position: relative; z-index: 1; }
+/* the two at the close stand a little higher over the price card */
+.mogs.end { top: -162px; }
+.close-h { margin-bottom: 170px; }
+@media (max-width: 900px) { .mogs.end { top: -98px; } .close-h { margin-bottom: 110px; } }
 
 
 .brand.logo { display: inline-flex; align-items: center; }
