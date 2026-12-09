@@ -78,12 +78,14 @@
 
     var defs = el("defs", {});
     var lg = el("linearGradient", { id: "fl-line", x1: "0", y1: "0", x2: "1", y2: "0" }, defs);
-    el("stop", { offset: "0", "stop-color": "#6d8cff" }, lg);
-    el("stop", { offset: "0.72", "stop-color": "#a78bfa" }, lg);
-    el("stop", { offset: "1", "stop-color": "#ff6b4a" }, lg);
+    el("stop", { offset: "0", "stop-color": "#9aa0a8" }, lg);
+    el("stop", { offset: "0.72", "stop-color": "#ffb020" }, lg);
+    el("stop", { offset: "1", "stop-color": "#ff3b2f" }, lg);
+    // the flood: the fill heats from grey to alarm red toward the latest months
     var ag = el("linearGradient", { id: "fl-area", x1: "0", y1: "0", x2: "0", y2: "1" }, defs);
-    el("stop", { offset: "0", "stop-color": "#8b7dff", "stop-opacity": "0.34" }, ag);
-    el("stop", { offset: "1", "stop-color": "#8b7dff", "stop-opacity": "0" }, ag);
+    el("stop", { offset: "0", "stop-color": "#ff3b2f", "stop-opacity": "0.30" }, ag);
+    el("stop", { offset: "1", "stop-color": "#ff3b2f", "stop-opacity": "0" }, ag);
+
     var glow = el("filter", { id: "fl-glow", x: "-20%", y: "-40%", width: "140%", height: "180%" }, defs);
     el("feGaussianBlur", { stdDeviation: "7", result: "b" }, glow);
     var mg = el("feMerge", {}, glow);
@@ -93,10 +95,12 @@
     // the area runs to both edges of the screen, so the rise reads as a tide coming in
     var curve = smooth(pts);
     // the calm water comes in from the left edge (fading in), the area stops under the latest month
+    // the fill fades in from the screen's edge and heats up toward the latest month: calm on the left, burning on the right
     var fade = el("linearGradient", { id: "fl-fade", x1: "0", y1: "0", x2: String(W), y2: "0", gradientUnits: "userSpaceOnUse" }, defs);
     el("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": "0" }, fade);
-    el("stop", { offset: String(Math.max(0.05, x0 / W)), "stop-color": "#fff", "stop-opacity": "1" }, fade);
-    el("stop", { offset: "1", "stop-color": "#fff", "stop-opacity": "1" }, fade);
+    el("stop", { offset: String(Math.max(0.05, x0 / W)), "stop-color": "#fff", "stop-opacity": "0.22" }, fade);
+    el("stop", { offset: String((x0 + (x1 - x0) * 0.75) / W), "stop-color": "#fff", "stop-opacity": "0.5" }, fade);
+    el("stop", { offset: String(x1 / W), "stop-color": "#fff", "stop-opacity": "1" }, fade);
     var mask = el("mask", { id: "fl-mask" }, defs);
     el("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#fl-fade)" }, mask);
     var area = "M0," + pts[0][1] + " L" + curve.slice(1) + " L" + pts[last][0] + "," + base + " L0," + base + " Z";
