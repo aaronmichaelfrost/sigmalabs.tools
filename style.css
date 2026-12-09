@@ -136,6 +136,12 @@ h1 {
 .fl-cross { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; transition: opacity 0.15s; }
 .fl-dot { fill: #fff; stroke: #ff3b2f; stroke-width: 3; transition: opacity 0.15s; }
 .fl-end { fill: #ff3b2f; }
+.fl-ahead-line { fill: none; stroke: #ff3b2f; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 8; opacity: 0.85; }
+.fl-ahead-area { opacity: 0.38; }
+.fl-ahead-end { fill: none; stroke: #ff3b2f; stroke-width: 2; }
+.fl-num.ahead { fill: #ff8a7a; }
+.flood-tip.ahead b { color: #ff8a7a; }
+.flood-tip.ahead em { color: #ff8a7a; }
 .fl-pulse { fill: none; stroke: #ff3b2f; stroke-width: 2; opacity: 0.6; transform-box: fill-box; transform-origin: center; animation: fl-pulse 2.2s ease-out infinite; }
 @keyframes fl-pulse { from { transform: scale(0.5); opacity: 0.8; } to { transform: scale(2.2); opacity: 0; } }
 .flood-tip {
@@ -177,7 +183,7 @@ h1 {
 
 /* icons: one quiet line set, brand marks in grey (Claude in its orange) */
 .ic { display: inline-block; vertical-align: middle; }
-.claude { color: #d97757 !important; }
+.claude .ic { color: #d97757 !important; }  /* the Claude mark in its orange; its words stay grey */
 .works { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 26px; margin-top: 40px; color: var(--muted); font-size: 14.5px; }
 .works-label { color: var(--faint); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
 .works .bi { display: inline-flex; align-items: center; color: var(--muted); }
@@ -250,57 +256,64 @@ h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; font-weight: 600; }
 .runs { margin: 22px 0 0; color: var(--faint); font-size: 15px; }
 
 
-/* tools philosophy */
-.philo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; margin-top: 36px; align-items: stretch; }
-.rules { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.rules li { padding: 20px 0; border-bottom: 1px solid var(--line); font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
-.except { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px 26px 18px; }
-.except h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--good); }
-.except ul { margin: 14px 0 0; padding: 0; list-style: none; }
-.except li { padding: 10px 0; border-top: 1px solid var(--line-soft); font-size: 1.1rem; }
-.except li:first-child { border-top: 0; }
+/* tools philosophy: four lines, big; what stays yours on one line under them */
+.rules { margin: 28px 0 0; padding: 0; list-style: none; }
+.rules li { padding: 8px 0; font-size: clamp(1.45rem, 3.2vw, 2.3rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; }
+.except { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; margin: 24px 0 0; color: var(--muted); font-size: 1.05rem; }
+.except b { color: var(--good); font-weight: 600; margin-right: 14px; }
+.except span + span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--faint);
+                              margin: 0 12px; vertical-align: middle; }
 
-/* what you get */
-.get { margin: 36px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--line); }
-.get li { position: relative; padding: 22px 0 22px 46px; border-bottom: 1px solid var(--line); }
-.get .gi { position: absolute; left: 0; top: 20px; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
-           background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
-.get .gi .ic { width: 17px; height: 17px; }
-.get p { margin: 6px 0 0; color: var(--muted); font-size: 15.5px; }
+/* what you get: names on the left; the one picked opens on the right (under its name on a phone) */
+.pick { display: grid; grid-template-columns: minmax(250px, 330px) 1fr; grid-template-rows: repeat(var(--n), auto) 1fr;
+        column-gap: 44px; margin-top: 32px; }
+.pk { grid-column: 1; display: flex; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 10px 14px; border: 0;
+      border-radius: 10px; background: none; color: var(--muted); font: inherit; font-size: 1rem; text-align: left; cursor: pointer;
+      transition: color .15s ease, background-color .15s ease; }
+.pk:hover { color: var(--text); }
+.pk.on { color: var(--text); background: var(--surface-2); box-shadow: inset 2px 0 0 var(--good); }
+.pk .pi { display: inline-flex; flex: none; color: var(--faint); transition: color .15s ease; }
+.pk.on .pi { color: var(--good); }
+.pk .pi .ic { width: 18px; height: 18px; }
+.pk:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+.pp { grid-column: 2; grid-row: 1 / -1; display: none; flex-direction: column; gap: 22px; align-self: start; }
+.pp.on { display: flex; animation: pp-in .35s ease both; }
+@keyframes pp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.pv { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.shot-pv { background: var(--shot-bg); }
+.shot-pv img { display: block; width: 100%; height: auto; }
+.ic-pv { aspect-ratio: 16 / 9; display: grid; place-items: center;
+         background: radial-gradient(circle at 50% 55%, rgba(255, 90, 50, 0.13), transparent 60%),
+                     radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1.6px) 0 0 / 22px 22px, var(--surface); }
+.ic-pv .ic { width: 76px; height: 76px; color: var(--muted); stroke-width: 1.2; }
+.pt h3 { font-size: 1.45rem; letter-spacing: -0.02em; }
+.pt p { margin: 8px 0 0; color: var(--muted); font-size: 1.08rem; line-height: 1.55; max-width: 640px; }
+.pt .pn { font-size: 14.5px; color: var(--faint); }
 
-/* need / get */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-.plain { margin: 22px 0 0; padding-left: 1.2em; color: var(--muted); font-size: 1.05rem; }
-.plain.icons { padding: 0; list-style: none; }
-.plain.icons li { display: flex; gap: 12px; align-items: flex-start; }
-.plain.icons li > span { flex: none; margin-top: 3px; color: var(--muted); }
-.plain.icons .ic { width: 18px; height: 18px; display: block; }
-.plain li { margin: 8px 0; }
-.plain li::marker { color: var(--faint); }
+/* how you get it: three steps in a row, what you need on one line under them */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 30px 0 0; padding: 0; list-style: none; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; }
+.steps .sn { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(34, 224, 122, 0.12);
+             color: var(--good); font-weight: 650; font-size: 14px; }
+.steps p { margin: 14px 0 0; font-size: 1.05rem; line-height: 1.5; }
+.needs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 22px 0 0; color: var(--muted); font-size: 15px; }
+.needs b { color: var(--text); font-weight: 600; }
+.needs span { display: inline-flex; align-items: center; gap: 8px; }
+.needs .ic { width: 17px; height: 17px; }
 
-/* features: the words, then the screenshot at full width so it can be read */
-.feature { padding-top: 96px; }
-.wrap > .feature:first-child { padding-top: 0; }
-.feature .text { max-width: var(--measure); margin-bottom: 28px; }
-.feature .text h3 { font-size: 1.7rem; letter-spacing: -0.025em; }
-.feature .text p { margin: 10px 0 0; color: var(--muted); font-size: 1.1rem; }
+/* why: the question is the heading, the reasons in a tidy grid */
+.reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 32px; margin: 30px 0 0; padding: 0; list-style: none; }
+.reasons li { display: flex; gap: 10px; align-items: flex-start; font-size: 1.02rem; line-height: 1.45; }
+.reasons .ic { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--good); }
 
-/* the 10 tools */
-.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 36px; border-top: 1px solid var(--line); }
-.tools div { padding: 20px 0; border-bottom: 1px solid var(--line); }
-.tools p { margin: 4px 0 0 28px; color: var(--muted); font-size: 15.5px; }
-.tools h3 { display: flex; align-items: center; gap: 10px; }
-.tools .ti { color: var(--muted); display: inline-flex; }
-.tools .ti .ic { width: 18px; height: 18px; }
-
-/* question */
-.qa { max-width: var(--measure); }
-.qa h3 { margin-top: 26px; font-size: 1.25rem; letter-spacing: -0.02em; }
-.qa p { margin: 12px 0 0; color: var(--muted); font-size: 1.1rem; }
-.why-list { margin: 20px 0 0; padding: 0; list-style: none; }
-.why-list li { position: relative; padding: 10px 0 10px 30px; border-top: 1px solid var(--line-soft); font-size: 1.05rem; }
-.why-list .wc { position: absolute; left: 0; top: 11px; color: var(--good); }
-.why-list .wc .ic { width: 18px; height: 18px; display: block; }
+/* sections fade up as they come into view (only with the script on, and never with reduced motion) */
+.rv .reveal > .wrap { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+.rv .reveal.in > .wrap { opacity: 1; transform: none; }
+.rv .reveal .rules li { opacity: 0; transform: translateX(-12px); transition: opacity .6s ease, transform .6s ease; }
+.rv .reveal.in .rules li { opacity: 1; transform: none; }
+.rv .reveal.in .rules li:nth-child(2) { transition-delay: .12s; }
+.rv .reveal.in .rules li:nth-child(3) { transition-delay: .24s; }
+.rv .reveal.in .rules li:nth-child(4) { transition-delay: .36s; }
 
 /* closing offer */
 .offer { margin-top: 0; text-align: center; padding: 64px 24px; border: 1px solid var(--line); border-radius: 20px;
@@ -345,6 +358,14 @@ footer { margin-top: 120px; border-top: 1px solid var(--line-soft); padding: 26p
   .stats { grid-template-columns: 1fr 1fr; }
   .stats.three { grid-template-columns: 1fr; }
   .quotes, .reviews { grid-template-columns: 1fr; }
+  .pick { display: block; }
+  .pp { margin: 6px 0 16px; }
+  .ic-pv { display: none; }
+  .steps, .reasons { grid-template-columns: 1fr; }
+  .except { display: block; }
+  .except b { display: block; margin: 0 0 6px; }
+  .except span { display: block; padding: 3px 0; }
+  .except span + span::before { display: none; }
   .get, .two, .philo { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {

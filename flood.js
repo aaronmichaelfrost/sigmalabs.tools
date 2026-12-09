@@ -1,5 +1,7 @@
 // The hero chart: new games on Steam each month (SteamDB), full width under the headline, labelled on the curve,
-// with a crosshair that follows the mouse.
+// with a crosshair that follows the mouse. After the latest month a dotted line carries on to Dec 2027 at the 2025-2026
+// growth rate (an exponential fit to those 23 months: +3.8% a month), starting from the latest month. field.js counts on
+// the same projection, so keep G and the latest month in step with it.
 (function () {
   var D = [["2024-01",1236],["2024-02",1465],["2024-03",1416],["2024-04",1377],["2024-05",1577],["2024-06",1441],
     ["2024-07",1570],["2024-08",1677],["2024-09",1442],["2024-10",1798],["2024-11",1792],["2024-12",1615],
@@ -8,6 +10,13 @@
     ["2026-01",1608],["2026-02",1750],["2026-03",2409],["2026-04",2219],["2026-05",1914],["2026-06",2094],
     ["2026-07",2616],["2026-08",2788],["2026-09",2917],["2026-10",3867],["2026-11",5584]];
   var LAUNCH = "2026-10";  // our first game came out October 1
+  var G = 1.038, PROJ = 13;  // projected months: Dec 2026 .. Dec 2027
+  var P = [], lastV = D[D.length - 1][1];
+  for (var k = 1; k <= PROJ; k++) {
+    var mm = 10 + k;  // Nov 2026 is month 10 of 2026, counting from 0
+    P.push([(2026 + Math.floor(mm / 12)) + "-" + ("0" + (mm % 12 + 1)).slice(-2), Math.round(lastV * Math.pow(G, k))]);
+  }
+  var ALL = D.concat(P), YMAX = P[P.length - 1][1];
   var NS = "http://www.w3.org/2000/svg";
   var fig = document.getElementById("flood");
   if (!fig) return;
@@ -16,7 +25,8 @@
     perMonth: fig.getAttribute("data-per-month") || "new games a month",
     released: fig.getAttribute("data-released") || "new games",
     launch: fig.getAttribute("data-launch") || "Our first game launches",
-    launchShort: fig.getAttribute("data-launch-short") || "Our launch"
+    launchShort: fig.getAttribute("data-launch-short") || "Our launch",
+    projected: fig.getAttribute("data-projected") || "projected"
   };
   var svg = fig.querySelector("svg.chart"), tip = fig.querySelector(".flood-tip");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,7 +40,7 @@
   }
   var num = function (n) { return n.toLocaleString(LANG); };
   var date = function (ym) { return new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5) - 1, 1)); };
-  var W, H, pts = [], cross, dot, drawn = false, last = D.length - 1, launchI = 0, x0, x1;
+  var W, H, pts = [], cross, dot, drawn = false, last = D.length - 1, end = ALL.length - 1, launchI = 0, x0, x1;
   D.forEach(function (d, i) { if (d[0] === LAUNCH) launchI = i; });
 
   function el(name, attrs, parent) {
@@ -72,9 +82,10 @@
     svg.setAttribute("width", W);
     svg.setAttribute("height", H);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var x = function (i) { return x0 + i * (x1 - x0) / (D.length - 1); };
-    var y = function (v) { return top + (1 - v / 5584) * (base - top); };
-    pts = D.map(function (d, i) { return [x(i), y(d[1])]; });
+    var x = function (i) { return x0 + i * (x1 - x0) / end; };
+    var y = function (v) { return top + (1 - v / YMAX) * (base - top); };
+    pts = ALL.map(function (d, i) { return [x(i), y(d[1])]; });
+    window.__flood = { W: W, x0: x0, xNow: x(last), x1: x1 };  // field.js reads where the chart's timeline runs
 
     var defs = el("defs", {});
     var lg = el("linearGradient", { id: "fl-line", x1: "0", y1: "0", x2: "1", y2: "0" }, defs);
@@ -93,23 +104,32 @@
     el("feMergeNode", { in: "SourceGraphic" }, mg);
 
     // the area runs to both edges of the screen, so the rise reads as a tide coming in
-    var curve = smooth(pts);
+    var curve = smooth(pts.slice(0, last + 1)), ahead = smooth(pts.slice(last));
     // the calm water comes in from the left edge (fading in), the area stops under the latest month
     // the fill fades in from the screen's edge and heats up toward the latest month: calm on the left, burning on the right
     var fade = el("linearGradient", { id: "fl-fade", x1: "0", y1: "0", x2: String(W), y2: "0", gradientUnits: "userSpaceOnUse" }, defs);
     el("stop", { offset: "0", "stop-color": "#fff", "stop-opacity": "0" }, fade);
     el("stop", { offset: String(Math.max(0.05, x0 / W)), "stop-color": "#fff", "stop-opacity": "0.22" }, fade);
     el("stop", { offset: String((x0 + (x1 - x0) * 0.75) / W), "stop-color": "#fff", "stop-opacity": "0.5" }, fade);
-    el("stop", { offset: String(x1 / W), "stop-color": "#fff", "stop-opacity": "1" }, fade);
+    el("stop", { offset: String(x(last) / W), "stop-color": "#fff", "stop-opacity": "1" }, fade);
     var mask = el("mask", { id: "fl-mask" }, defs);
     el("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#fl-fade)" }, mask);
     var area = "M0," + pts[0][1] + " L" + curve.slice(1) + " L" + pts[last][0] + "," + base + " L0," + base + " Z";
     var areaEl = el("path", { d: area, fill: "url(#fl-area)", mask: "url(#fl-mask)" });
     el("line", { x1: 0, x2: pts[0][0], y1: pts[0][1], y2: pts[0][1], class: "fl-calm", mask: "url(#fl-mask)" });
     var line = el("path", { d: curve, fill: "none", stroke: "url(#fl-line)", "stroke-width": "3", "stroke-linecap": "round", filter: "url(#fl-glow)" });
+    // the projection: a fainter flood under a dotted line, carrying on from the latest month
+    var later = el("g", { class: "fl-ahead" });
+    el("path", { d: "M" + pts[last][0] + "," + base + " L" + ahead.slice(1) + " L" + pts[end][0] + "," + base + " Z", class: "fl-ahead-area", fill: "url(#fl-area)" }, later);
+    el("path", { d: ahead, class: "fl-ahead-line" }, later);
+    el("circle", { cx: pts[end][0], cy: pts[end][1], r: 5, class: "fl-ahead-end" }, later);
+    // its end, labelled above the end point (the dotted line comes up from the lower left)
+    var px2 = pts[end][0] + 6;
+    text({ x: px2, y: pts[end][1] - 34, class: "fl-num ahead", "text-anchor": "end" }, "~" + num(YMAX), later);
+    text({ x: px2, y: pts[end][1] - 14, class: "fl-cap", "text-anchor": "end" }, T.projected, later);
 
     // years under the curve, instead of an axis
-    D.forEach(function (d, i) {
+    ALL.forEach(function (d, i) {
       if (+d[0].slice(5) === 1) {
         el("line", { x1: x(i), x2: x(i), y1: base + 6, y2: base + 12, class: "fl-tick" });
         text({ x: x(i) + 6, y: base + 26, class: "fl-year" }, fmtYear.format(date(d[0])));
@@ -117,12 +137,10 @@
     });
 
     // the curve, labelled where it starts and where it ends
-    text({ x: pts[0][0], y: pts[0][1] + 30, class: "fl-num-s" }, num(D[0][1]));
-    text({ x: pts[0][0], y: pts[0][1] + 48, class: "fl-cap" }, T.perMonth);
-    var ex = pts[last][0] - 22;  // to the left of the spike, where the curve is still low
-    text({ x: ex, y: pts[last][1] + 10, class: "fl-num", "text-anchor": "end" }, num(D[last][1]));
-    text({ x: ex, y: pts[last][1] + 32, class: "fl-cap hot", "text-anchor": "end" }, T.released);
-    text({ x: ex, y: pts[last][1] + 50, class: "fl-cap", "text-anchor": "end" }, fmtMonth.format(date(D[last][0])));
+    // the numbers alone: the caption says what they count, the years say when; the tooltip has the rest
+    text({ x: pts[0][0], y: pts[0][1] - 16, class: "fl-num-s" }, num(D[0][1]));
+    var ex = pts[last][0] + 22;  // right of the spike, under the projection's dotted line (the count's dots sit to its left)
+    text({ x: ex, y: pts[last][1] + 40, class: "fl-num" }, num(D[last][1]));
 
     // our launch
     var lx = x(launchI);
@@ -140,26 +158,30 @@
       line.style.strokeDasharray = len;
       line.style.strokeDashoffset = len;
       areaEl.style.opacity = 0;
+      later.style.opacity = 0;
       requestAnimationFrame(function () {
         line.style.transition = "stroke-dashoffset 2s cubic-bezier(.6,.1,.2,1)";
         areaEl.style.transition = "opacity 1.4s ease 1s";
+        later.style.transition = "opacity 1.2s ease 1.9s";
         line.style.strokeDashoffset = 0;
         areaEl.style.opacity = 1;
+        later.style.opacity = 1;
       });
     }
     drawn = true;
   }
 
   function focus(i) {
-    var p = pts[i], d = D[i];
+    var p = pts[i], d = ALL[i], ahead = i > last;
     cross.setAttribute("x1", p[0]); cross.setAttribute("x2", p[0]);
     dot.setAttribute("cx", p[0]); dot.setAttribute("cy", p[1]);
     cross.style.opacity = 1; dot.style.opacity = 1;
     tip.textContent = "";
-    var b = document.createElement("b"); b.textContent = num(d[1]); tip.appendChild(b);
+    var b = document.createElement("b"); b.textContent = (ahead ? "~" : "") + num(d[1]); tip.appendChild(b);
     tip.appendChild(document.createTextNode(T.released));
     var s = document.createElement("span"); s.textContent = fmtMonth.format(date(d[0])); tip.appendChild(s);
-    if (i === launchI) { var e = document.createElement("em"); e.textContent = T.launch; tip.appendChild(e); }
+    if (i === launchI || ahead) { var e = document.createElement("em"); e.textContent = ahead ? T.projected : T.launch; tip.appendChild(e); }
+    tip.classList.toggle("ahead", ahead);
     tip.style.left = (p[0] / W * 100) + "%";
     tip.style.top = (p[1] / H * 100) + "%";
     tip.classList.toggle("flip", p[0] > W - 220);
@@ -173,8 +195,8 @@
     var r = svg.getBoundingClientRect();
     var px = (e.clientX - r.left) * W / r.width;
     if (px < x0 - 20 || px > x1 + 20) { blur(); return; }
-    var i = Math.round((px - x0) / ((x1 - x0) / (D.length - 1)));
-    focus(Math.max(0, Math.min(last, i)));
+    var i = Math.round((px - x0) / ((x1 - x0) / end));
+    focus(Math.max(0, Math.min(end, i)));
     fig.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
   });
   fig.addEventListener("pointerleave", blur);
