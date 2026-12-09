@@ -1012,6 +1012,48 @@ html { overflow-x: hidden; }
   .demo.snd .demo-pic img { height: auto; }
 }
 
+/* ---------- the scroll as one story ---------- */
+/* the header stays with the reader: clear over the hero, glass once the page moves; its lower edge fills as the page is read */
+.bar { position: sticky; top: 0; z-index: 20; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+       border-bottom-color: transparent; transition: background .35s ease, border-color .35s ease; }
+.bar.moved { background: rgba(9, 9, 11, 0.6); -webkit-backdrop-filter: saturate(160%) blur(18px); backdrop-filter: saturate(160%) blur(18px);
+             border-bottom-color: rgba(255, 255, 255, 0.06); }
+.bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+              background: linear-gradient(90deg, rgba(244, 244, 245, 0), rgba(244, 244, 245, 0.6)); transform-origin: left center;
+              transform: scaleX(var(--read, 0)); }
+/* a thin thread leads from each part into the next */
+main > section { position: relative; }
+main > section::before { content: ""; position: absolute; left: 50%; top: 34px; width: 1px; height: 50px; margin-left: -0.5px; pointer-events: none;
+                         background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3)); transform-origin: center top; }
+main > section.fold::before { top: 22px; height: 44px; }
+main > section.fold + section.fold::before { display: none; }
+.rv main > section.reveal::before { transform: scaleY(0); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+.rv main > section.reveal.in::before { transform: none; }
+/* each part arrives in order: its heading, its line, then what it shows */
+.rv .reveal > .wrap { opacity: 1; transform: none; transition: none; }
+.rv .reveal:not(.in) > .wrap > :not(.mogs) { opacity: 0; }
+.rv .reveal.in > .wrap > :not(.mogs) { animation: rise .85s cubic-bezier(.2, .7, .2, 1) backwards; }
+.rv .reveal.in > .wrap > :nth-child(2) { animation-delay: .1s; }
+.rv .reveal.in > .wrap > :nth-child(3) { animation-delay: .2s; }
+.rv .reveal.in > .wrap > :nth-child(4) { animation-delay: .3s; }
+.rv .reveal.in > .wrap > :nth-child(n + 5) { animation-delay: .4s; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+/* the close: the two from the opening, one line, the price */
+.offer-stage { position: relative; }
+.close-h { margin-bottom: 46px; }
+.fold + .close { padding-top: 132px; }
+.fold + .close::before { top: 42px; }
+@media (max-width: 900px) {
+  main > section::before { top: 22px; height: 38px; }
+  main > section.fold::before { top: 14px; height: 32px; }
+  .close-h { margin-bottom: 34px; }
+  .fold + .close { padding-top: 96px; }
+  .fold + .close::before { top: 28px; }
+}
+/* the closing line sits above the two heads, in any language and at any width: line, heads over the card's edge, price */
+.close-h { margin-bottom: 152px; }
+@media (max-width: 900px) { .close-h { margin-bottom: 98px; } }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
