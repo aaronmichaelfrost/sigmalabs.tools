@@ -79,10 +79,11 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* hero */
 .hero { position: relative; isolation: isolate; padding: 88px 0 72px; overflow: hidden; }
-.hero > *:not(.field) { position: relative; z-index: 1; }
-.hero .field { position: absolute; inset: 0; z-index: 0; pointer-events: none;
-               -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-               mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%); }
+.hero > * { position: relative; z-index: 1; }
+/* the page's dot field: one fixed layer behind everything, no edges */
+canvas.field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.bar, main, footer { position: relative; z-index: 1; }
+.bar { z-index: 20; }
 .hero::before {
   content: ""; position: absolute; inset: -240px 0 auto; height: 640px; pointer-events: none;
   background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(255, 64, 32, 0.11), transparent 70%);
@@ -211,7 +212,35 @@ h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; font-weight: 600; }
 .stat b { display: block; font-size: clamp(1.4rem, 2.3vw, 1.8rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
 .stat span { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); }
 .stat .live { color: var(--good); }
-.stat .steam-blue { color: #66c0f4; }
+.stat .steam-blue, .steam-blue { color: #66c0f4; }
+.stats.three { grid-template-columns: repeat(3, 1fr); }
+
+/* what devs and players say */
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.quote { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px 24px 22px;
+         display: flex; flex-direction: column; }
+.quote .qm { color: var(--faint); }
+.quote .qm .ic { width: 22px; height: 22px; }
+.quote blockquote { margin: 12px 0 0; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; flex: 1; }
+.quote figcaption { margin-top: 18px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.star { margin: 32px 0 0; padding: 34px 0 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+.star blockquote { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.05; }
+.star blockquote::before { content: "\201C"; } .star blockquote::after { content: "\201D"; }
+.star figcaption { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; color: var(--muted); font-size: 15px; }
+.star figcaption b { color: var(--text); font-weight: 600; }
+.star .tw .ic { width: 18px; height: 18px; display: block; color: var(--muted); }
+.steam-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 36px; font-size: 1.15rem; }
+.steam-head .st .ic { width: 22px; height: 22px; display: block; color: #c7d5e0; }
+.steam-head b { font-weight: 650; }
+.steam-head > span:last-child { color: var(--muted); }
+.reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.review { margin: 0; background: #16202d; border: 1px solid #22303f; border-radius: 10px; padding: 16px 18px 18px; }
+.rv-top { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #22303f; }
+.rv-top .up { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: #1b2838; color: #66c0f4; }
+.rv-top .up .ic { width: 17px; height: 17px; }
+.rv-top b { color: #c7d5e0; font-weight: 600; font-size: 15px; }
+.rv-top .hrs { margin-left: auto; color: #8f98a0; font-size: 13px; }
+.review blockquote { margin: 12px 0 0; color: #acb2b8; font-size: 15px; line-height: 1.55; }
 
 /* what's in it */
 .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
@@ -314,6 +343,8 @@ footer { margin-top: 120px; border-top: 1px solid var(--line-soft); padding: 26p
   .why { grid-template-columns: 1fr; gap: 28px; }
   .grid6 { grid-template-columns: 1fr 1fr; }
   .stats { grid-template-columns: 1fr 1fr; }
+  .stats.three { grid-template-columns: 1fr; }
+  .quotes, .reviews { grid-template-columns: 1fr; }
   .get, .two, .philo { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
