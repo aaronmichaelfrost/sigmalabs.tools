@@ -1412,6 +1412,19 @@ svg.an { overflow: hidden; }
 .an-bl-new { opacity: 0; animation: an-bl-new 6s ease-out infinite; }
 @keyframes an-bl-new { 0%, 33% { opacity: 0; transform: translateY(-6px); } 38%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
 
+/* ---------- what you get, wide screens: the card follows the scroll ---------- */
+/* The list can be far taller than the card (its ten tools open). The card's stage sticks under the header, so the card stays
+   beside whatever line is being read, down to the list's last line. The picker script moves the panels into the stage. */
+@media (min-width: 901px) {
+  .pick { display: grid; grid-template-columns: var(--lw) minmax(0, 1fr); column-gap: 44px; align-items: start; }
+  .pk-col { grid-column: 1; grid-row: 1; width: auto; }
+  .pstage { grid-column: 2; grid-row: 1; position: relative; min-width: 0; }
+  .pstage > .pshow { position: relative; left: auto; right: auto; top: -18px; margin-bottom: -18px; }
+  .pick.picked .pstage > .pshow { position: absolute; left: 0; right: 0; top: -18px; margin-bottom: 0; }
+  .pstage > .pp { position: static; }
+}
+@media (min-width: 901px) and (min-height: 620px) { .pstage { position: sticky; top: 100px; } }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
