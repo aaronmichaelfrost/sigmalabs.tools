@@ -1425,6 +1425,27 @@ svg.an { overflow: hidden; }
 }
 @media (min-width: 901px) and (min-height: 620px) { .pstage { position: sticky; top: 100px; } }
 
+/* ---------- what you get: three labelled groups (already included, our recipe, coming soon) ---------- */
+.pk-col > .pk-label ~ .pk-label { margin-top: 22px; }
+.pk.two { align-items: flex-start; }
+.pk.two .pi { margin-top: 3px; }
+.pk-n { display: block; min-width: 0; }
+.pk-s { display: block; margin-top: 2px; font-size: 0.85rem; line-height: 1.35; color: var(--faint); text-wrap: balance; transition: color .15s ease; }
+.pk.on .pk-s, .pk:hover .pk-s { color: var(--muted); }
+/* the dashboard's card names what it will hold */
+.dinc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.dinc li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 9px; border-radius: 999px; font-size: 13px; line-height: 1.3;
+           color: var(--text); background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.dinc li > .ic { width: 14px; height: 14px; flex: none; color: var(--faint); }
+.dinc li.dinc-l { padding: 0; margin-right: 4px; background: none; box-shadow: none; color: var(--faint); font-size: 11.5px; font-weight: 500;
+                  text-transform: uppercase; letter-spacing: 0.1em; }
+.dinc .cl-ic .ic { width: 13px; height: 13px; }
+@media (max-width: 900px) {
+  .pt h3.pt-long { display: block; font-size: 1.02rem; }
+  .pk-col > .pk-label ~ .pk-label { margin-top: 24px; }
+  .dinc li.dinc-l { width: 100%; margin: 0 0 2px; }
+}
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
