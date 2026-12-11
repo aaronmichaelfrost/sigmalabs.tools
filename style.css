@@ -1483,6 +1483,30 @@ svg.an { overflow: hidden; }
   .hero .works { margin-top: 18px; }
 }
 
+/* ---------- the first screen shows a tool at work, before the buy button: the Trailer Maker's sketch cut with its plan ---------- */
+.demo-tr { position: relative; z-index: 1; margin: 30px auto 0; max-width: 680px; border-radius: 20px; overflow: hidden; text-align: left;
+           background: #0b0b0e; border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: 0 30px 70px -34px rgba(0, 0, 0, 0.9); }
+.dt-pic { aspect-ratio: 16 / 9; background: #000; }
+.dt-pic video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.dt-plan { display: block; box-sizing: border-box; width: 100%; height: auto; padding: 12px 16px 2px; }
+.dt-plan .dp-s { transition: fill-opacity .12s ease, stroke-opacity .12s ease; }
+.dt-plan .dp-s.on { fill: #fff; fill-opacity: 0.95; stroke-opacity: 1; }
+.dt-plan .dp-s.dp-hit.on { fill: #d97757; fill-opacity: 1; }
+.demo-tr figcaption { display: flex; align-items: center; gap: 9px; padding: 8px 18px 14px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.demo-tr .dt-ic { display: inline-flex; flex: none; color: var(--faint); }
+.demo-tr .dt-ic .ic { width: 16px; height: 16px; }
+.demo-tr figcaption > b { flex: none; color: var(--text); font-weight: 650; letter-spacing: -0.01em; }
+.demo-tr .dt-cap { min-width: 0; }
+.demo-tr .dt-n { flex: none; margin-left: auto; padding-left: 10px; color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.demo-tr .dt-n i { font-style: normal; color: var(--text); }
+.demo-tr .dt-n b { font-weight: 400; }
+@media (max-width: 900px) {
+  .demo-tr { margin-top: 26px; border-radius: 18px; }
+  .dt-plan { padding: 10px 12px 0; }
+  .demo-tr figcaption { flex-wrap: wrap; gap: 4px 8px; padding: 8px 14px 13px; font-size: 13.5px; }
+  .demo-tr .dt-cap { order: 3; width: 100%; }
+}
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
