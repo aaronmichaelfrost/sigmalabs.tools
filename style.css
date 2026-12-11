@@ -1454,6 +1454,12 @@ svg.an { overflow: hidden; }
 .pk-box > .pk-label.pk-in { margin: 8px 8px 2px; padding: 13px 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); color: var(--faint); }
 @media (max-width: 900px) { .pk-box > .pk-label.pk-in { margin: 8px 8px 2px; } .pk-box .pp { margin: 4px 0 10px; } }
 
+/* ---------- "If it works, why sell it?": the two ways it can go, side by side ---------- */
+.stats.two:not(.car-on) { grid-template-columns: repeat(2, 1fr); max-width: 720px; }
+.stats.two .stat b { white-space: nowrap; }
+.stats.two:not(.car-on) > .stat b { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.stats.two .stat span { max-width: 270px; text-wrap: balance; }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
