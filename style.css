@@ -1460,6 +1460,26 @@ svg.an { overflow: hidden; }
 .stats.two:not(.car-on) > .stat b { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 .stats.two .stat span { max-width: 270px; text-wrap: balance; }
 
+/* ---------- the first screen says who built the tools and which real game they shipped (both are links) ---------- */
+.hero-proof { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 0; margin: 12px auto 0;
+              max-width: 640px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.hero-proof > span { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; white-space: pre-wrap; }
+.hero-proof > span + span::before { content: ""; width: 3px; height: 3px; margin: 0 11px; border-radius: 50%; background: var(--faint); }
+.hero-proof a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.28); text-underline-offset: 3px; }
+.hero-proof a:hover { text-decoration-color: rgba(255, 255, 255, 0.7); }
+.hero-proof a.hp-steam { display: inline-flex; align-items: center; gap: 5px; margin-left: 9px; text-decoration: none; }
+.hero-proof .hp-steam .ic { width: 14px; height: 14px; color: #c7d5e0; }
+.hero-proof .hp-steam b { font-weight: 600; }
+@media (max-width: 900px) {
+  .hero-proof { font-size: 13px; gap: 3px 0; margin-top: 12px; }
+  .hero-proof > span { width: 100%; }
+  .hero-proof > span + span::before { display: none; }
+}
+@media (min-width: 901px) {  /* the proof row took a line: give it back, so the first screen still ends on the "For" logos */
+  .hero .cta.stack { margin-top: 20px; }
+  .hero .works { margin-top: 18px; }
+}
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
