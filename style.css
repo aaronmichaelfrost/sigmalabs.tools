@@ -1446,6 +1446,14 @@ svg.an { overflow: hidden; }
   .dinc li.dinc-l { width: 100%; margin: 0 0 2px; }
 }
 
+/* ---------- what you get: "already included" holds the tools AND our recipe, in one frame; what is coming sits in a dashed one ---------- */
+.pk-col > .pk-label { color: var(--muted); }
+.pk-box { display: flex; flex-direction: column; gap: 2px; padding: 5px; border-radius: 17px; border: 1px solid rgba(255, 255, 255, 0.075);
+          background: rgba(255, 255, 255, 0.022); }
+.pk-box.pk-soon { border-style: dashed; border-color: rgba(255, 255, 255, 0.13); background: none; }
+.pk-box > .pk-label.pk-in { margin: 8px 8px 2px; padding: 13px 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); color: var(--faint); }
+@media (max-width: 900px) { .pk-box > .pk-label.pk-in { margin: 8px 8px 2px; } .pk-box .pp { margin: 4px 0 10px; } }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
