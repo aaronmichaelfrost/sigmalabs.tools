@@ -1460,7 +1460,8 @@ svg.an { overflow: hidden; }
 .stats.two:not(.car-on) > .stat b { font-size: 1.45rem; }
 .stats.two.car-on .stat b { font-size: 1.5rem; }
 .stats.two .stat span { max-width: 340px; line-height: 1.5; text-wrap: balance; }
-.stats.two:not(.car-on) > .stat { justify-content: flex-start; padding-top: 34px; padding-bottom: 32px; min-height: 0; }
+.stats.two:not(.car-on) > .stat { justify-content: center; padding-top: 30px; padding-bottom: 30px; min-height: 0; }
+@media (max-width: 900px) { .stats.two:not(.car-on) { grid-template-columns: 1fr; max-width: 480px; gap: 10px; } .stats.two:not(.car-on) > .stat { padding: 22px 18px; } .stats.two:not(.car-on) > .stat b { font-size: 1.2rem; } }
 
 /* ---------- the first screen says who built the tools and which real game they shipped (both are links) ---------- */
 .hero-proof { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 0; margin: 12px auto 0;
