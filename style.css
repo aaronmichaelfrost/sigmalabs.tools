@@ -1507,6 +1507,12 @@ svg.an { overflow: hidden; }
   .demo-tr .dt-cap { order: 3; width: 100%; }
 }
 
+/* ---------- a contact, where the purchase details are ---------- */
+.offer-mail { margin: 18px 0 0; text-align: center; font-size: 13.5px; }
+.offer-mail a { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); text-decoration: none; }
+.offer-mail a:hover { color: var(--text); }
+.offer-mail .ic { width: 15px; height: 15px; flex: none; color: var(--faint); }
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
