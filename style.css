@@ -1513,6 +1513,10 @@ svg.an { overflow: hidden; }
 .offer-mail a:hover { color: var(--text); }
 .offer-mail .ic { width: 15px; height: 15px; flex: none; color: var(--faint); }
 
+/* ---------- the uncle and cousin stand unlabelled: the headline names them (the red marker labels read as an ad) ---------- */
+.mogs .mog-tag { display: none; }
+@media (max-width: 600px) { .hero-card { margin-top: 158px; } }  /* the room the labels took above the heads */
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
