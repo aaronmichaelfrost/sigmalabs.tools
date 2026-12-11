@@ -1517,6 +1517,12 @@ svg.an { overflow: hidden; }
 .mogs .mog-tag { display: none; }
 @media (max-width: 600px) { .hero-card { margin-top: 158px; } }  /* the room the labels took above the heads */
 
+/* ---------- the proof row now carries the game's gross: wider, and a clean two-line form when it can't fit on one ---------- */
+.hero-proof { max-width: 800px; }
+.hero-proof.hp-two > span { width: 100%; }
+.hero-proof.hp-two > span + span::before { display: none; }
+.product-sub { text-wrap: balance; }  /* no single word left alone on a second line */
+
 
 .brand.logo { display: inline-flex; align-items: center; }
 .brand.logo img { display: block; height: 32px; width: auto; }
